@@ -1,0 +1,447 @@
+
+exti_systick_buton.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   00000188  20000000  20000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         00000258  20000188  20000188  00001188  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000000  200003e0  200003e8  000013e8  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  3 .ARM.extab    00000000  200003e0  200003e0  000013e8  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000000  200003e0  200003e0  000013e8  2**0
+                  CONTENTS, READONLY
+  5 .preinit_array 00000000  200003e0  200003e8  000013e8  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  200003e0  200003e0  000013e0  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  200003e4  200003e4  000013e4  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000000  200003e8  200003e8  000013e8  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .ccmram       00000000  10000000  10000000  000013e8  2**0
+                  CONTENTS
+ 10 .bss          00000028  200003e8  200003e8  000013e8  2**2
+                  ALLOC
+ 11 ._user_heap_stack 00000600  20000410  20000410  000013e8  2**0
+                  ALLOC
+ 12 .ARM.attributes 00000030  00000000  00000000  000013e8  2**0
+                  CONTENTS, READONLY
+ 13 .debug_info   00000eea  00000000  00000000  00001418  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_abbrev 00000285  00000000  00000000  00002302  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_aranges 00000080  00000000  00000000  00002588  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_rnglists 00000053  00000000  00000000  00002608  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_macro  000182a8  00000000  00000000  0000265b  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_line   00000c3b  00000000  00000000  0001a903  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .debug_str    00088b6f  00000000  00000000  0001b53e  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 20 .comment      00000043  00000000  00000000  000a40ad  2**0
+                  CONTENTS, READONLY
+ 21 .debug_frame  000000dc  00000000  00000000  000a40f0  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 22 .debug_line_str 00000069  00000000  00000000  000a41cc  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+20000188 <__do_global_dtors_aux>:
+20000188:	b510      	push	{r4, lr}
+2000018a:	4c05      	ldr	r4, [pc, #20]	@ (200001a0 <__do_global_dtors_aux+0x18>)
+2000018c:	7823      	ldrb	r3, [r4, #0]
+2000018e:	b933      	cbnz	r3, 2000019e <__do_global_dtors_aux+0x16>
+20000190:	4b04      	ldr	r3, [pc, #16]	@ (200001a4 <__do_global_dtors_aux+0x1c>)
+20000192:	b113      	cbz	r3, 2000019a <__do_global_dtors_aux+0x12>
+20000194:	4804      	ldr	r0, [pc, #16]	@ (200001a8 <__do_global_dtors_aux+0x20>)
+20000196:	f3af 8000 	nop.w
+2000019a:	2301      	movs	r3, #1
+2000019c:	7023      	strb	r3, [r4, #0]
+2000019e:	bd10      	pop	{r4, pc}
+200001a0:	200003e8 	.word	0x200003e8
+200001a4:	00000000 	.word	0x00000000
+200001a8:	200003c8 	.word	0x200003c8
+
+200001ac <frame_dummy>:
+200001ac:	b508      	push	{r3, lr}
+200001ae:	4b03      	ldr	r3, [pc, #12]	@ (200001bc <frame_dummy+0x10>)
+200001b0:	b11b      	cbz	r3, 200001ba <frame_dummy+0xe>
+200001b2:	4903      	ldr	r1, [pc, #12]	@ (200001c0 <frame_dummy+0x14>)
+200001b4:	4803      	ldr	r0, [pc, #12]	@ (200001c4 <frame_dummy+0x18>)
+200001b6:	f3af 8000 	nop.w
+200001ba:	bd08      	pop	{r3, pc}
+200001bc:	00000000 	.word	0x00000000
+200001c0:	200003ec 	.word	0x200003ec
+200001c4:	200003c8 	.word	0x200003c8
+
+200001c8 <main>:
+#endif
+volatile uint32_t zaman_ms = 0;
+volatile uint32_t son_zaman = 0;
+volatile uint8_t buton_sayac = 0;
+int main(void)
+{
+200001c8:	b480      	push	{r7}
+200001ca:	af00      	add	r7, sp, #0
+	SCB->VTOR = 0x20000000;
+200001cc:	4b2c      	ldr	r3, [pc, #176]	@ (20000280 <main+0xb8>)
+200001ce:	f04f 5200 	mov.w	r2, #536870912	@ 0x20000000
+200001d2:	609a      	str	r2, [r3, #8]
+	RCC->CR = (1<<RCC_CR_HSION_Pos); //16MHz dahili osilatör aktif edildi
+200001d4:	4b2b      	ldr	r3, [pc, #172]	@ (20000284 <main+0xbc>)
+200001d6:	2201      	movs	r2, #1
+200001d8:	601a      	str	r2, [r3, #0]
+	while(!(RCC->CR & (1<<RCC_CR_HSIRDY_Pos))); //dahili osilatör hazır olana kadar bekle
+200001da:	bf00      	nop
+200001dc:	4b29      	ldr	r3, [pc, #164]	@ (20000284 <main+0xbc>)
+200001de:	681b      	ldr	r3, [r3, #0]
+200001e0:	f003 0302 	and.w	r3, r3, #2
+200001e4:	2b00      	cmp	r3, #0
+200001e6:	d0f9      	beq.n	200001dc <main+0x14>
+	RCC->AHB1ENR = RCC_AHB1ENR_GPIODEN | RCC_AHB1ENR_GPIOAEN; // GPIOD ve A nın saatini aktif et.
+200001e8:	4b26      	ldr	r3, [pc, #152]	@ (20000284 <main+0xbc>)
+200001ea:	2209      	movs	r2, #9
+200001ec:	631a      	str	r2, [r3, #48]	@ 0x30
+	GPIOA->MODER &= ~(3<<(0*2)); //PA0 ı giriş yap diğerlerine dokunma
+200001ee:	4b26      	ldr	r3, [pc, #152]	@ (20000288 <main+0xc0>)
+200001f0:	681b      	ldr	r3, [r3, #0]
+200001f2:	4a25      	ldr	r2, [pc, #148]	@ (20000288 <main+0xc0>)
+200001f4:	f023 0303 	bic.w	r3, r3, #3
+200001f8:	6013      	str	r3, [r2, #0]
+	GPIOA->PUPDR |= (2<<(0*2)); // PA0 Pull-Down yap
+200001fa:	4b23      	ldr	r3, [pc, #140]	@ (20000288 <main+0xc0>)
+200001fc:	68db      	ldr	r3, [r3, #12]
+200001fe:	4a22      	ldr	r2, [pc, #136]	@ (20000288 <main+0xc0>)
+20000200:	f043 0302 	orr.w	r3, r3, #2
+20000204:	60d3      	str	r3, [r2, #12]
+	GPIOD->MODER = (1<<(12*2)) | (1<<(13*2)) | (1<<(14*2)) | (1<<(15*2)); //PD 12 13 14 15 çıkış yap.
+20000206:	4b21      	ldr	r3, [pc, #132]	@ (2000028c <main+0xc4>)
+20000208:	f04f 42aa 	mov.w	r2, #1426063360	@ 0x55000000
+2000020c:	601a      	str	r2, [r3, #0]
+	SYSCFG->EXTICR[1] &= ~(15<<(0*4)); //EXTI0 dış kesmeyi PA0 olarak ayarla
+2000020e:	4b20      	ldr	r3, [pc, #128]	@ (20000290 <main+0xc8>)
+20000210:	68db      	ldr	r3, [r3, #12]
+20000212:	4a1f      	ldr	r2, [pc, #124]	@ (20000290 <main+0xc8>)
+20000214:	f023 030f 	bic.w	r3, r3, #15
+20000218:	60d3      	str	r3, [r2, #12]
+	EXTI->FTSR = (1<<EXTI_FTSR_TR0_Pos); //EXTI0 kesmesini düşen kenara ayarla
+2000021a:	4b1e      	ldr	r3, [pc, #120]	@ (20000294 <main+0xcc>)
+2000021c:	2201      	movs	r2, #1
+2000021e:	60da      	str	r2, [r3, #12]
+	EXTI->IMR = (1<<EXTI_IMR_MR0_Pos);	//EXTI0 kesmesini NVIC bağla
+20000220:	4b1c      	ldr	r3, [pc, #112]	@ (20000294 <main+0xcc>)
+20000222:	2201      	movs	r2, #1
+20000224:	601a      	str	r2, [r3, #0]
+	SysTick->CTRL &= ~(1<<SysTick_CTRL_CLKSOURCE_Pos); //Systick saat frekansı AHB/8 dem 2MHz
+20000226:	4b1c      	ldr	r3, [pc, #112]	@ (20000298 <main+0xd0>)
+20000228:	681b      	ldr	r3, [r3, #0]
+2000022a:	4a1b      	ldr	r2, [pc, #108]	@ (20000298 <main+0xd0>)
+2000022c:	f023 0304 	bic.w	r3, r3, #4
+20000230:	6013      	str	r3, [r2, #0]
+	SysTick->CTRL |= (1<<SysTick_CTRL_TICKINT_Pos);	//Systick interrupt aç
+20000232:	4b19      	ldr	r3, [pc, #100]	@ (20000298 <main+0xd0>)
+20000234:	681b      	ldr	r3, [r3, #0]
+20000236:	4a18      	ldr	r2, [pc, #96]	@ (20000298 <main+0xd0>)
+20000238:	f043 0302 	orr.w	r3, r3, #2
+2000023c:	6013      	str	r3, [r2, #0]
+	SysTick->VAL = 0;	//Mevcut geçerli systick değerini sıfırla
+2000023e:	4b16      	ldr	r3, [pc, #88]	@ (20000298 <main+0xd0>)
+20000240:	2200      	movs	r2, #0
+20000242:	609a      	str	r2, [r3, #8]
+	SysTick->LOAD = 2000; //1/2MHz = 0,5uS 0,5*2000 = 1mS de bir tick
+20000244:	4b14      	ldr	r3, [pc, #80]	@ (20000298 <main+0xd0>)
+20000246:	f44f 62fa 	mov.w	r2, #2000	@ 0x7d0
+2000024a:	605a      	str	r2, [r3, #4]
+	NVIC->ISER[0] = (1<<EXTI0_IRQn);	//EXTI0 kesmesini NVIC denetleyisinde aktif et
+2000024c:	4b13      	ldr	r3, [pc, #76]	@ (2000029c <main+0xd4>)
+2000024e:	2240      	movs	r2, #64	@ 0x40
+20000250:	601a      	str	r2, [r3, #0]
+	SysTick->CTRL |= (1<<SysTick_CTRL_ENABLE_Pos); //Systemtick aktif et
+20000252:	4b11      	ldr	r3, [pc, #68]	@ (20000298 <main+0xd0>)
+20000254:	681b      	ldr	r3, [r3, #0]
+20000256:	4a10      	ldr	r2, [pc, #64]	@ (20000298 <main+0xd0>)
+20000258:	f043 0301 	orr.w	r3, r3, #1
+2000025c:	6013      	str	r3, [r2, #0]
+	while(1){
+		if(buton_sayac > 3) buton_sayac = 0;
+2000025e:	4b10      	ldr	r3, [pc, #64]	@ (200002a0 <main+0xd8>)
+20000260:	781b      	ldrb	r3, [r3, #0]
+20000262:	b2db      	uxtb	r3, r3
+20000264:	2b03      	cmp	r3, #3
+20000266:	d902      	bls.n	2000026e <main+0xa6>
+20000268:	4b0d      	ldr	r3, [pc, #52]	@ (200002a0 <main+0xd8>)
+2000026a:	2200      	movs	r2, #0
+2000026c:	701a      	strb	r2, [r3, #0]
+		GPIOD->ODR = (1 << (GPIO_ODR_OD12_Pos + buton_sayac));
+2000026e:	4b0c      	ldr	r3, [pc, #48]	@ (200002a0 <main+0xd8>)
+20000270:	781b      	ldrb	r3, [r3, #0]
+20000272:	b2db      	uxtb	r3, r3
+20000274:	330c      	adds	r3, #12
+20000276:	2201      	movs	r2, #1
+20000278:	409a      	lsls	r2, r3
+2000027a:	4b04      	ldr	r3, [pc, #16]	@ (2000028c <main+0xc4>)
+2000027c:	615a      	str	r2, [r3, #20]
+		if(buton_sayac > 3) buton_sayac = 0;
+2000027e:	e7ee      	b.n	2000025e <main+0x96>
+20000280:	e000ed00 	.word	0xe000ed00
+20000284:	40023800 	.word	0x40023800
+20000288:	40020000 	.word	0x40020000
+2000028c:	40020c00 	.word	0x40020c00
+20000290:	40013800 	.word	0x40013800
+20000294:	40013c00 	.word	0x40013c00
+20000298:	e000e010 	.word	0xe000e010
+2000029c:	e000e100 	.word	0xe000e100
+200002a0:	2000040c 	.word	0x2000040c
+
+200002a4 <SysTick_Handler>:
+	}
+}
+
+void SysTick_Handler(void){
+200002a4:	b480      	push	{r7}
+200002a6:	af00      	add	r7, sp, #0
+	zaman_ms++; //her systemtick istisnasında zaman_ms bir arttır
+200002a8:	4b04      	ldr	r3, [pc, #16]	@ (200002bc <SysTick_Handler+0x18>)
+200002aa:	681b      	ldr	r3, [r3, #0]
+200002ac:	3301      	adds	r3, #1
+200002ae:	4a03      	ldr	r2, [pc, #12]	@ (200002bc <SysTick_Handler+0x18>)
+200002b0:	6013      	str	r3, [r2, #0]
+}
+200002b2:	bf00      	nop
+200002b4:	46bd      	mov	sp, r7
+200002b6:	f85d 7b04 	ldr.w	r7, [sp], #4
+200002ba:	4770      	bx	lr
+200002bc:	20000404 	.word	0x20000404
+
+200002c0 <EXTI0_IRQHandler>:
+
+void EXTI0_IRQHandler(void){
+200002c0:	b480      	push	{r7}
+200002c2:	af00      	add	r7, sp, #0
+	EXTI->PR = (1<<EXTI_PR_PR0_Pos);
+200002c4:	4b0c      	ldr	r3, [pc, #48]	@ (200002f8 <EXTI0_IRQHandler+0x38>)
+200002c6:	2201      	movs	r2, #1
+200002c8:	615a      	str	r2, [r3, #20]
+	if( zaman_ms - son_zaman >= 50){
+200002ca:	4b0c      	ldr	r3, [pc, #48]	@ (200002fc <EXTI0_IRQHandler+0x3c>)
+200002cc:	681a      	ldr	r2, [r3, #0]
+200002ce:	4b0c      	ldr	r3, [pc, #48]	@ (20000300 <EXTI0_IRQHandler+0x40>)
+200002d0:	681b      	ldr	r3, [r3, #0]
+200002d2:	1ad3      	subs	r3, r2, r3
+200002d4:	2b31      	cmp	r3, #49	@ 0x31
+200002d6:	d90a      	bls.n	200002ee <EXTI0_IRQHandler+0x2e>
+		son_zaman = zaman_ms;
+200002d8:	4b08      	ldr	r3, [pc, #32]	@ (200002fc <EXTI0_IRQHandler+0x3c>)
+200002da:	681b      	ldr	r3, [r3, #0]
+200002dc:	4a08      	ldr	r2, [pc, #32]	@ (20000300 <EXTI0_IRQHandler+0x40>)
+200002de:	6013      	str	r3, [r2, #0]
+		buton_sayac++;
+200002e0:	4b08      	ldr	r3, [pc, #32]	@ (20000304 <EXTI0_IRQHandler+0x44>)
+200002e2:	781b      	ldrb	r3, [r3, #0]
+200002e4:	b2db      	uxtb	r3, r3
+200002e6:	3301      	adds	r3, #1
+200002e8:	b2da      	uxtb	r2, r3
+200002ea:	4b06      	ldr	r3, [pc, #24]	@ (20000304 <EXTI0_IRQHandler+0x44>)
+200002ec:	701a      	strb	r2, [r3, #0]
+	}
+}
+200002ee:	bf00      	nop
+200002f0:	46bd      	mov	sp, r7
+200002f2:	f85d 7b04 	ldr.w	r7, [sp], #4
+200002f6:	4770      	bx	lr
+200002f8:	40013c00 	.word	0x40013c00
+200002fc:	20000404 	.word	0x20000404
+20000300:	20000408 	.word	0x20000408
+20000304:	2000040c 	.word	0x2000040c
+
+20000308 <SystemInit>:
+  *         configuration.
+  * @param  None
+  * @retval None
+  */
+void SystemInit(void)
+{
+20000308:	b480      	push	{r7}
+2000030a:	af00      	add	r7, sp, #0
+  /* FPU settings ------------------------------------------------------------*/
+  #if (__FPU_PRESENT == 1) && (__FPU_USED == 1)
+    SCB->CPACR |= ((3UL << 10*2)|(3UL << 11*2));  /* set CP10 and CP11 Full Access */
+2000030c:	4b06      	ldr	r3, [pc, #24]	@ (20000328 <SystemInit+0x20>)
+2000030e:	f8d3 3088 	ldr.w	r3, [r3, #136]	@ 0x88
+20000312:	4a05      	ldr	r2, [pc, #20]	@ (20000328 <SystemInit+0x20>)
+20000314:	f443 0370 	orr.w	r3, r3, #15728640	@ 0xf00000
+20000318:	f8c2 3088 	str.w	r3, [r2, #136]	@ 0x88
+
+  /* Configure the Vector Table location -------------------------------------*/
+#if defined(USER_VECT_TAB_ADDRESS)
+  SCB->VTOR = VECT_TAB_BASE_ADDRESS | VECT_TAB_OFFSET; /* Vector Table Relocation in Internal SRAM */
+#endif /* USER_VECT_TAB_ADDRESS */
+}
+2000031c:	bf00      	nop
+2000031e:	46bd      	mov	sp, r7
+20000320:	f85d 7b04 	ldr.w	r7, [sp], #4
+20000324:	4770      	bx	lr
+20000326:	bf00      	nop
+20000328:	e000ed00 	.word	0xe000ed00
+
+2000032c <Reset_Handler>:
+
+  .section .text.Reset_Handler
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+  ldr   r0, =_estack
+2000032c:	480d      	ldr	r0, [pc, #52]	@ (20000364 <LoopForever+0x2>)
+  mov   sp, r0          /* set stack pointer */
+2000032e:	4685      	mov	sp, r0
+/* Call the clock system initialization function.*/
+  bl  SystemInit
+20000330:	f7ff ffea 	bl	20000308 <SystemInit>
+
+/* Copy the data segment initializers from flash to SRAM */
+  ldr r0, =_sdata
+20000334:	480c      	ldr	r0, [pc, #48]	@ (20000368 <LoopForever+0x6>)
+  ldr r1, =_edata
+20000336:	490d      	ldr	r1, [pc, #52]	@ (2000036c <LoopForever+0xa>)
+  ldr r2, =_sidata
+20000338:	4a0d      	ldr	r2, [pc, #52]	@ (20000370 <LoopForever+0xe>)
+  movs r3, #0
+2000033a:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+2000033c:	e002      	b.n	20000344 <LoopCopyDataInit>
+
+2000033e <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+2000033e:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+20000340:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+20000342:	3304      	adds	r3, #4
+
+20000344 <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+20000344:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+20000346:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+20000348:	d3f9      	bcc.n	2000033e <CopyDataInit>
+
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+2000034a:	4a0a      	ldr	r2, [pc, #40]	@ (20000374 <LoopForever+0x12>)
+  ldr r4, =_ebss
+2000034c:	4c0a      	ldr	r4, [pc, #40]	@ (20000378 <LoopForever+0x16>)
+  movs r3, #0
+2000034e:	2300      	movs	r3, #0
+  b LoopFillZerobss
+20000350:	e001      	b.n	20000356 <LoopFillZerobss>
+
+20000352 <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+20000352:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+20000354:	3204      	adds	r2, #4
+
+20000356 <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+20000356:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+20000358:	d3fb      	bcc.n	20000352 <FillZerobss>
+
+
+/* Call static constructors */
+  bl __libc_init_array
+2000035a:	f000 f811 	bl	20000380 <__libc_init_array>
+/* Call the application's entry point.*/
+
+  bl main
+2000035e:	f7ff ff33 	bl	200001c8 <main>
+
+20000362 <LoopForever>:
+
+LoopForever:
+  b LoopForever
+20000362:	e7fe      	b.n	20000362 <LoopForever>
+  ldr   r0, =_estack
+20000364:	20020000 	.word	0x20020000
+  ldr r0, =_sdata
+20000368:	200003e8 	.word	0x200003e8
+  ldr r1, =_edata
+2000036c:	200003e8 	.word	0x200003e8
+  ldr r2, =_sidata
+20000370:	200003e8 	.word	0x200003e8
+  ldr r2, =_sbss
+20000374:	200003e8 	.word	0x200003e8
+  ldr r4, =_ebss
+20000378:	20000410 	.word	0x20000410
+
+2000037c <ADC_IRQHandler>:
+ * @retval : None
+*/
+  .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+2000037c:	e7fe      	b.n	2000037c <ADC_IRQHandler>
+	...
+
+20000380 <__libc_init_array>:
+20000380:	b570      	push	{r4, r5, r6, lr}
+20000382:	4b0d      	ldr	r3, [pc, #52]	@ (200003b8 <__libc_init_array+0x38>)
+20000384:	4d0d      	ldr	r5, [pc, #52]	@ (200003bc <__libc_init_array+0x3c>)
+20000386:	1b5b      	subs	r3, r3, r5
+20000388:	109c      	asrs	r4, r3, #2
+2000038a:	2600      	movs	r6, #0
+2000038c:	42a6      	cmp	r6, r4
+2000038e:	d109      	bne.n	200003a4 <__libc_init_array+0x24>
+20000390:	f000 f81a 	bl	200003c8 <_init>
+20000394:	4d0a      	ldr	r5, [pc, #40]	@ (200003c0 <__libc_init_array+0x40>)
+20000396:	4b0b      	ldr	r3, [pc, #44]	@ (200003c4 <__libc_init_array+0x44>)
+20000398:	1b5b      	subs	r3, r3, r5
+2000039a:	109c      	asrs	r4, r3, #2
+2000039c:	2600      	movs	r6, #0
+2000039e:	42a6      	cmp	r6, r4
+200003a0:	d105      	bne.n	200003ae <__libc_init_array+0x2e>
+200003a2:	bd70      	pop	{r4, r5, r6, pc}
+200003a4:	f855 3b04 	ldr.w	r3, [r5], #4
+200003a8:	4798      	blx	r3
+200003aa:	3601      	adds	r6, #1
+200003ac:	e7ee      	b.n	2000038c <__libc_init_array+0xc>
+200003ae:	f855 3b04 	ldr.w	r3, [r5], #4
+200003b2:	4798      	blx	r3
+200003b4:	3601      	adds	r6, #1
+200003b6:	e7f2      	b.n	2000039e <__libc_init_array+0x1e>
+200003b8:	200003e0 	.word	0x200003e0
+200003bc:	200003e0 	.word	0x200003e0
+200003c0:	200003e0 	.word	0x200003e0
+200003c4:	200003e4 	.word	0x200003e4
+
+200003c8 <_init>:
+200003c8:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+200003ca:	bf00      	nop
+200003cc:	bcf8      	pop	{r3, r4, r5, r6, r7}
+200003ce:	bc08      	pop	{r3}
+200003d0:	469e      	mov	lr, r3
+200003d2:	4770      	bx	lr
+
+200003d4 <_fini>:
+200003d4:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+200003d6:	bf00      	nop
+200003d8:	bcf8      	pop	{r3, r4, r5, r6, r7}
+200003da:	bc08      	pop	{r3}
+200003dc:	469e      	mov	lr, r3
+200003de:	4770      	bx	lr

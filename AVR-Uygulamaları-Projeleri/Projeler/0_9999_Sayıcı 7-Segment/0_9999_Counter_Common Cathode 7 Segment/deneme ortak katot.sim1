@@ -1,0 +1,195 @@
+<circuit version="1.1.0-SR2" rev="260312" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" >
+
+<item itemtype="MCU" CircId="tiny2313-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-352,-292" rotation="0" hflip="1" vflip="1" label="tiny2313-1" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Frequency="4 MHz" Program="Release/0_9999_Counter.hex" Auto_Load="false" saveEepr="true" Logic_Symbol="false" Rst_enabled="false" Ext_Osc="false" Wdt_enabled="false" MainMcu="true" SerialMon="-1" />
+
+<item itemtype="Seven Segment" CircId="Seven Segment-2" mainComp="false" Show_id="false" Show_Val="false" Pos="-136,-252" rotation="0" hflip="1" vflip="1" label="Seven Segment-2" idLabPos="20,-44" labelrot="0" valLabPos="-16,20" valLabRot="0" Color="Red" NumDisplays="4" Vertical_Pins="false" CommonCathode="true" Threshold="2.4 V" MaxCurrent="10 mA" Resistance="1 Ω" />
+
+<item itemtype="BJT" CircId="BJT-3" mainComp="false" Show_id="false" Show_Val="false" Pos="-136,-180" rotation="0" hflip="1" vflip="1" label="BJT-3" idLabPos="18,0" labelrot="0" valLabPos="-16,20" valLabRot="0" PNP="false" Gain="100" Vcrit="0.670736 V" />
+
+<item itemtype="BJT" CircId="BJT-4" mainComp="false" Show_id="false" Show_Val="false" Pos="-104,-136" rotation="0" hflip="1" vflip="1" label="BJT-4" idLabPos="18,0" labelrot="0" valLabPos="-16,20" valLabRot="0" PNP="false" Gain="100" Vcrit="0.670736 V" />
+
+<item itemtype="BJT" CircId="BJT-5" mainComp="false" Show_id="false" Show_Val="false" Pos="-72,-100" rotation="0" hflip="1" vflip="1" label="BJT-5" idLabPos="18,0" labelrot="0" valLabPos="-16,20" valLabRot="0" PNP="false" Gain="100" Vcrit="0.670736 V" />
+
+<item itemtype="BJT" CircId="BJT-6" mainComp="false" Show_id="false" Show_Val="false" Pos="-40,-52" rotation="0" hflip="1" vflip="1" label="BJT-6" idLabPos="18,0" labelrot="0" valLabPos="-16,20" valLabRot="0" PNP="false" Gain="100" Vcrit="0.670736 V" />
+
+<item itemtype="Resistor" CircId="Resistor-7" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-188,-180" rotation="0" hflip="1" vflip="1" label="Resistor-7" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="2.2 kΩ" />
+
+<item itemtype="Resistor" CircId="Resistor-8" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-188,-52" rotation="0" hflip="1" vflip="1" label="Resistor-8" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="2.2 kΩ" />
+
+<item itemtype="Resistor" CircId="Resistor-9" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-188,-100" rotation="0" hflip="1" vflip="1" label="Resistor-9" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="2.2 kΩ" />
+
+<item itemtype="Resistor" CircId="Resistor-10" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-188,-136" rotation="0" hflip="1" vflip="1" label="Resistor-10" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="2.2 kΩ" />
+
+<item itemtype="Ground" CircId="Ground-14" mainComp="false" Show_id="false" Show_Val="false" Pos="-128,8" rotation="0" hflip="1" vflip="1" label="Ground-14" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="Tunnel" CircId="Tunnel-17" mainComp="false" Show_id="false" Show_Val="false" Pos="-420,-276" rotation="0" hflip="1" vflip="1" label="Tunnel-17" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Name="digit1" IsBus="false" />
+
+<item itemtype="Tunnel" CircId="Tunnel-19" mainComp="false" Show_id="false" Show_Val="false" Pos="-420,-268" rotation="0" hflip="1" vflip="1" label="Tunnel-19" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Name="digit2" IsBus="false" />
+
+<item itemtype="Tunnel" CircId="Tunnel-20" mainComp="false" Show_id="false" Show_Val="false" Pos="-420,-244" rotation="0" hflip="1" vflip="1" label="Tunnel-20" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Name="digit3" IsBus="false" />
+
+<item itemtype="Tunnel" CircId="Tunnel-21" mainComp="false" Show_id="false" Show_Val="false" Pos="-420,-236" rotation="0" hflip="1" vflip="1" label="Tunnel-21" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Name="digit4" IsBus="false" />
+
+<item itemtype="Tunnel" CircId="Tunnel-23" mainComp="false" Show_id="false" Show_Val="false" Pos="-216,-100" rotation="0" hflip="1" vflip="1" label="Tunnel-23" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Name="digit3" IsBus="false" />
+
+<item itemtype="Tunnel" CircId="Tunnel-24" mainComp="false" Show_id="false" Show_Val="false" Pos="-216,-136" rotation="0" hflip="1" vflip="1" label="Tunnel-24" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Name="digit2" IsBus="false" />
+
+<item itemtype="Tunnel" CircId="Tunnel-25" mainComp="false" Show_id="false" Show_Val="false" Pos="-216,-180" rotation="0" hflip="1" vflip="1" label="Tunnel-25" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Name="digit1" IsBus="false" />
+
+<item itemtype="Tunnel" CircId="Tunnel-26" mainComp="false" Show_id="false" Show_Val="false" Pos="-216,-52" rotation="0" hflip="1" vflip="1" label="Tunnel-26" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Name="digit4" IsBus="false" />
+
+<item itemtype="ResistorDip" CircId="ResistorDip-27" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-224,-252" rotation="0" hflip="1" vflip="1" label="ResistorDip-27" idLabPos="-24,-40" labelrot="0" valLabPos="4,-26" valLabRot="90" Resistance="330 Ω" Size="8" PullUp="false" PuVolt="5 V" />
+
+<item itemtype="Push" CircId="Push-35" mainComp="false" Show_id="false" Show_Val="false" Pos="-416,-164" rotation="0" hflip="1" vflip="1" label="Push-35" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" Key="U" />
+
+<item itemtype="Push" CircId="Push-36" mainComp="false" Show_id="false" Show_Val="false" Pos="-416,-84" rotation="0" hflip="1" vflip="1" label="Push-36" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" Key="R" />
+
+<item itemtype="Push" CircId="Push-37" mainComp="false" Show_id="false" Show_Val="false" Pos="-416,-124" rotation="0" hflip="1" vflip="1" label="Push-37" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" Key="D" />
+
+<item itemtype="Resistor" CircId="Resistor-38" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-364,-164" rotation="0" hflip="1" vflip="1" label="Resistor-38" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="10 kΩ" />
+
+<item itemtype="Resistor" CircId="Resistor-39" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-364,-124" rotation="0" hflip="1" vflip="1" label="Resistor-39" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="10 kΩ" />
+
+<item itemtype="Resistor" CircId="Resistor-40" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-368,-84" rotation="0" hflip="1" vflip="1" label="Resistor-40" idLabPos="-16,-24" labelrot="0" valLabPos="-16,6" valLabRot="0" Resistance="10 kΩ" />
+
+<item itemtype="Ground" CircId="Ground-44" mainComp="false" Show_id="false" Show_Val="false" Pos="-468,-104" rotation="0" hflip="1" vflip="1" label="Ground-44" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="Rail" CircId="Rail-49" mainComp="false" ShowProp="Voltage" Show_id="false" Show_Val="true" Pos="-292,-124" rotation="180" hflip="1" vflip="1" label="Rail-49" idLabPos="-5,-10" labelrot="-90" valLabPos="-12,6" valLabRot="-90" Voltage="5 V" />
+
+<item itemtype="Node" CircId="Node-12" mainComp="false" Pos="-128,-108" />
+
+<item itemtype="Node" CircId="Node-13" mainComp="false" Pos="-128,-68" />
+
+<item itemtype="Node" CircId="Node-15" mainComp="false" Pos="-128,-24" />
+
+<item itemtype="Node" CircId="Node-41" mainComp="false" Pos="-332,-128" />
+
+<item itemtype="Node" CircId="Node-47" mainComp="false" Pos="-444,-124" />
+
+<item itemtype="Node" CircId="Node-48" mainComp="false" Pos="-448,-124" />
+
+<item itemtype="Node" CircId="Node-50" mainComp="false" Pos="-332,-120" />
+
+<item itemtype="Node" CircId="Node-52" mainComp="false" Pos="-388,-164" />
+
+<item itemtype="Node" CircId="Node-53" mainComp="false" Pos="-392,-124" />
+
+<item itemtype="Node" CircId="Node-54" mainComp="false" Pos="-384,-84" />
+
+<item itemtype="Connector" uid="Connector-1" startpinid="Resistor-8-rPin" endpinid="BJT-6-base" pointList="-172,-52,-56,-52" />
+
+<item itemtype="Connector" uid="Connector-2" startpinid="Resistor-9-rPin" endpinid="BJT-5-base" pointList="-172,-100,-88,-100" />
+
+<item itemtype="Connector" uid="Connector-3" startpinid="Resistor-10-rPin" endpinid="BJT-4-base" pointList="-172,-136,-120,-136" />
+
+<item itemtype="Connector" uid="Connector-4" startpinid="Resistor-7-rPin" endpinid="BJT-3-base" pointList="-172,-180,-152,-180" />
+
+<item itemtype="Connector" uid="Connector-12" startpinid="BJT-4-emiter" endpinid="Node-12-0" pointList="-96,-120,-96,-108,-128,-108" />
+
+<item itemtype="Connector" uid="Connector-13" startpinid="Node-12-2" endpinid="BJT-3-emiter" pointList="-128,-108,-128,-164" />
+
+<item itemtype="Connector" uid="Connector-15" startpinid="Node-12-1" endpinid="Node-13-0" pointList="-128,-108,-128,-68" />
+
+<item itemtype="Connector" uid="Connector-16" startpinid="Node-13-2" endpinid="BJT-5-emiter" pointList="-128,-68,-64,-68,-64,-84" />
+
+<item itemtype="Connector" uid="Connector-17" startpinid="Ground-14-Gnd" endpinid="Node-15-1" pointList="-128,-8,-128,-24" />
+
+<item itemtype="Connector" uid="Connector-18" startpinid="Node-13-1" endpinid="Node-15-0" pointList="-128,-68,-128,-24" />
+
+<item itemtype="Connector" uid="Connector-19" startpinid="Node-15-2" endpinid="BJT-6-emiter" pointList="-128,-24,-32,-24,-32,-36" />
+
+<item itemtype="Connector" uid="Connector-21" startpinid="BJT-3-collector" endpinid="Seven Segment-2-pin_commona" pointList="-128,-196,-128,-220" />
+
+<item itemtype="Connector" uid="Connector-22" startpinid="BJT-4-collector" endpinid="Seven Segment-2-pin_commonb" pointList="-96,-152,-96,-220" />
+
+<item itemtype="Connector" uid="Connector-23" startpinid="Seven Segment-2-pin_commonc" endpinid="BJT-5-collector" pointList="-64,-220,-64,-116" />
+
+<item itemtype="Connector" uid="Connector-24" startpinid="Seven Segment-2-pin_commond" endpinid="BJT-6-collector" pointList="-32,-220,-32,-68" />
+
+<item itemtype="Connector" uid="Connector-34" startpinid="tiny2313-1-PORTD0" endpinid="Tunnel-17-pin" pointList="-360,-276,-420,-276" />
+
+<item itemtype="Connector" uid="Connector-35" startpinid="Tunnel-19-pin" endpinid="tiny2313-1-PORTD1" pointList="-420,-268,-360,-268" />
+
+<item itemtype="Connector" uid="Connector-36" startpinid="Tunnel-20-pin" endpinid="tiny2313-1-PORTD2" pointList="-420,-244,-360,-244" />
+
+<item itemtype="Connector" uid="Connector-41" startpinid="Tunnel-21-pin" endpinid="tiny2313-1-PORTD3" pointList="-420,-236,-360,-236" />
+
+<item itemtype="Connector" uid="Connector-42" startpinid="Tunnel-26-pin" endpinid="Resistor-8-lPin" pointList="-216,-52,-204,-52" />
+
+<item itemtype="Connector" uid="Connector-43" startpinid="Tunnel-23-pin" endpinid="Resistor-9-lPin" pointList="-216,-100,-204,-100" />
+
+<item itemtype="Connector" uid="Connector-44" startpinid="Tunnel-24-pin" endpinid="Resistor-10-lPin" pointList="-216,-136,-204,-136" />
+
+<item itemtype="Connector" uid="Connector-45" startpinid="Tunnel-25-pin" endpinid="Resistor-7-lPin" pointList="-216,-180,-204,-180" />
+
+<item itemtype="Connector" uid="Connector-46" startpinid="ResistorDip-27-resistor0-ePin1" endpinid="Seven Segment-2-pin_a" pointList="-208,-276,-160,-276" />
+
+<item itemtype="Connector" uid="Connector-47" startpinid="ResistorDip-27-resistor1-ePin3" endpinid="Seven Segment-2-pin_b" pointList="-208,-268,-160,-268" />
+
+<item itemtype="Connector" uid="Connector-48" startpinid="ResistorDip-27-resistor2-ePin5" endpinid="Seven Segment-2-pin_c" pointList="-208,-260,-160,-260" />
+
+<item itemtype="Connector" uid="Connector-49" startpinid="ResistorDip-27-resistor3-ePin7" endpinid="Seven Segment-2-pin_d" pointList="-208,-252,-160,-252" />
+
+<item itemtype="Connector" uid="Connector-50" startpinid="ResistorDip-27-resistor4-ePin9" endpinid="Seven Segment-2-pin_e" pointList="-208,-244,-160,-244" />
+
+<item itemtype="Connector" uid="Connector-51" startpinid="ResistorDip-27-resistor5-ePin11" endpinid="Seven Segment-2-pin_f" pointList="-208,-236,-160,-236" />
+
+<item itemtype="Connector" uid="Connector-52" startpinid="ResistorDip-27-resistor6-ePin13" endpinid="Seven Segment-2-pin_g" pointList="-208,-228,-160,-228" />
+
+<item itemtype="Connector" uid="Connector-55" startpinid="Seven Segment-2-pin_dot" endpinid="ResistorDip-27-resistor7-ePin15" pointList="-144,-220,-208,-220" />
+
+<item itemtype="Connector" uid="Connector-91" startpinid="tiny2313-1-PORTB7" endpinid="ResistorDip-27-resistor7-ePin14" pointList="-312,-276,-256,-276,-256,-220,-240,-220" />
+
+<item itemtype="Connector" uid="Connector-92" startpinid="tiny2313-1-PORTB6" endpinid="ResistorDip-27-resistor6-ePin12" pointList="-312,-268,-260,-268,-260,-228,-240,-228" />
+
+<item itemtype="Connector" uid="Connector-93" startpinid="tiny2313-1-PORTB5" endpinid="ResistorDip-27-resistor5-ePin10" pointList="-312,-260,-264,-260,-264,-236,-240,-236" />
+
+<item itemtype="Connector" uid="Connector-94" startpinid="tiny2313-1-PORTB4" endpinid="ResistorDip-27-resistor4-ePin8" pointList="-312,-252,-268,-252,-268,-244,-240,-244" />
+
+<item itemtype="Connector" uid="Connector-95" startpinid="tiny2313-1-PORTB3" endpinid="ResistorDip-27-resistor3-ePin6" pointList="-312,-244,-276,-244,-276,-252,-240,-252" />
+
+<item itemtype="Connector" uid="Connector-96" startpinid="tiny2313-1-PORTB2" endpinid="ResistorDip-27-resistor2-ePin4" pointList="-312,-236,-280,-236,-280,-260,-240,-260" />
+
+<item itemtype="Connector" uid="Connector-97" startpinid="tiny2313-1-PORTB1" endpinid="ResistorDip-27-resistor1-ePin2" pointList="-312,-228,-288,-228,-288,-268,-240,-268" />
+
+<item itemtype="Connector" uid="Connector-98" startpinid="tiny2313-1-PORTB0" endpinid="ResistorDip-27-resistor0-ePin0" pointList="-312,-220,-296,-220,-296,-276,-240,-276" />
+
+<item itemtype="Connector" uid="Connector-105" startpinid="Resistor-39-rPin" endpinid="Node-41-1" pointList="-348,-124,-332,-124,-332,-128" />
+
+<item itemtype="Connector" uid="Connector-106" startpinid="Resistor-38-rPin" endpinid="Node-41-0" pointList="-348,-164,-332,-164,-332,-128" />
+
+<item itemtype="Connector" uid="Connector-117" startpinid="Push-35-pinP0" endpinid="Node-47-1" pointList="-432,-164,-444,-164,-444,-124" />
+
+<item itemtype="Connector" uid="Connector-119" startpinid="Node-47-2" endpinid="Push-37-pinP0" pointList="-444,-124,-432,-124" />
+
+<item itemtype="Connector" uid="Connector-120" startpinid="Push-36-pinP0" endpinid="Node-48-1" pointList="-432,-84,-448,-84,-448,-124" />
+
+<item itemtype="Connector" uid="Connector-121" startpinid="Ground-44-Gnd" endpinid="Node-48-0" pointList="-468,-120,-468,-124,-448,-124" />
+
+<item itemtype="Connector" uid="Connector-122" startpinid="Node-48-2" endpinid="Node-47-0" pointList="-448,-124,-444,-124" />
+
+<item itemtype="Connector" uid="Connector-123" startpinid="Rail-49-outnod" endpinid="Node-50-1" pointList="-308,-124,-332,-124,-332,-120" />
+
+<item itemtype="Connector" uid="Connector-124" startpinid="Node-41-2" endpinid="Node-50-0" pointList="-332,-128,-332,-120" />
+
+<item itemtype="Connector" uid="Connector-125" startpinid="Node-50-2" endpinid="Resistor-40-rPin" pointList="-332,-120,-332,-84,-352,-84" />
+
+<item itemtype="Connector" uid="Connector-128" startpinid="tiny2313-1-PORTD4" endpinid="Node-52-1" pointList="-360,-228,-388,-228,-388,-164" />
+
+<item itemtype="Connector" uid="Connector-129" startpinid="Resistor-38-lPin" endpinid="Node-52-0" pointList="-380,-164,-388,-164" />
+
+<item itemtype="Connector" uid="Connector-130" startpinid="Node-52-2" endpinid="Push-35-switch0pinN" pointList="-388,-164,-400,-164" />
+
+<item itemtype="Connector" uid="Connector-131" startpinid="tiny2313-1-PORTD5" endpinid="Node-53-1" pointList="-360,-220,-392,-220,-392,-124" />
+
+<item itemtype="Connector" uid="Connector-132" startpinid="Resistor-39-lPin" endpinid="Node-53-0" pointList="-380,-124,-392,-124" />
+
+<item itemtype="Connector" uid="Connector-133" startpinid="Node-53-2" endpinid="Push-37-switch0pinN" pointList="-392,-124,-400,-124" />
+
+<item itemtype="Connector" uid="Connector-134" startpinid="tiny2313-1-PORTD6" endpinid="Node-54-1" pointList="-312,-212,-312,-196,-384,-196,-384,-84" />
+
+<item itemtype="Connector" uid="Connector-135" startpinid="Resistor-40-lPin" endpinid="Node-54-0" pointList="-384,-84,-384,-84" />
+
+<item itemtype="Connector" uid="Connector-136" startpinid="Node-54-2" endpinid="Push-36-switch0pinN" pointList="-384,-84,-400,-84" />
+
+</circuit>

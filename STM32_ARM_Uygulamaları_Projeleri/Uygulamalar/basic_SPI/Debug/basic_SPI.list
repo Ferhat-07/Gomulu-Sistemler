@@ -1,0 +1,920 @@
+
+basic_SPI.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   00000188  20000000  20000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         000005e8  20000188  20000188  00001188  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000000  20000770  20000780  00001780  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  3 .ARM.extab    00000000  20000770  20000770  00001780  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000000  20000770  20000770  00001780  2**0
+                  CONTENTS, READONLY
+  5 .preinit_array 00000000  20000770  20000780  00001780  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  20000770  20000770  00001770  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  20000774  20000774  00001774  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000008  20000778  20000778  00001778  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .ccmram       00000000  10000000  10000000  00001780  2**0
+                  CONTENTS
+ 10 .bss          000000e0  20000780  20000780  00001780  2**2
+                  ALLOC
+ 11 ._user_heap_stack 00000600  20000860  20000860  00001780  2**0
+                  ALLOC
+ 12 .ARM.attributes 00000030  00000000  00000000  00001780  2**0
+                  CONTENTS, READONLY
+ 13 .debug_info   000011b0  00000000  00000000  000017b0  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_abbrev 00000303  00000000  00000000  00002960  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_aranges 000000a8  00000000  00000000  00002c68  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_rnglists 00000074  00000000  00000000  00002d10  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_macro  000182a8  00000000  00000000  00002d84  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_line   00000ebb  00000000  00000000  0001b02c  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .debug_str    00088c40  00000000  00000000  0001bee7  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 20 .comment      00000043  00000000  00000000  000a4b27  2**0
+                  CONTENTS, READONLY
+ 21 .debug_frame  00000184  00000000  00000000  000a4b6c  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 22 .debug_line_str 00000060  00000000  00000000  000a4cf0  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+20000188 <__do_global_dtors_aux>:
+20000188:	b510      	push	{r4, lr}
+2000018a:	4c05      	ldr	r4, [pc, #20]	@ (200001a0 <__do_global_dtors_aux+0x18>)
+2000018c:	7823      	ldrb	r3, [r4, #0]
+2000018e:	b933      	cbnz	r3, 2000019e <__do_global_dtors_aux+0x16>
+20000190:	4b04      	ldr	r3, [pc, #16]	@ (200001a4 <__do_global_dtors_aux+0x1c>)
+20000192:	b113      	cbz	r3, 2000019a <__do_global_dtors_aux+0x12>
+20000194:	4804      	ldr	r0, [pc, #16]	@ (200001a8 <__do_global_dtors_aux+0x20>)
+20000196:	f3af 8000 	nop.w
+2000019a:	2301      	movs	r3, #1
+2000019c:	7023      	strb	r3, [r4, #0]
+2000019e:	bd10      	pop	{r4, pc}
+200001a0:	20000780 	.word	0x20000780
+200001a4:	00000000 	.word	0x00000000
+200001a8:	20000758 	.word	0x20000758
+
+200001ac <frame_dummy>:
+200001ac:	b508      	push	{r3, lr}
+200001ae:	4b03      	ldr	r3, [pc, #12]	@ (200001bc <frame_dummy+0x10>)
+200001b0:	b11b      	cbz	r3, 200001ba <frame_dummy+0xe>
+200001b2:	4903      	ldr	r1, [pc, #12]	@ (200001c0 <frame_dummy+0x14>)
+200001b4:	4803      	ldr	r0, [pc, #12]	@ (200001c4 <frame_dummy+0x18>)
+200001b6:	f3af 8000 	nop.w
+200001ba:	bd08      	pop	{r3, pc}
+200001bc:	00000000 	.word	0x00000000
+200001c0:	20000784 	.word	0x20000784
+200001c4:	20000758 	.word	0x20000758
+
+200001c8 <main>:
+uint8_t adindex = 0;
+uint8_t dataindex = 0;
+uint8_t adress_dummy[6] = {(0x80|0x29),0x00, (0x80|0x2B), 0x00, (0x80|0x2D), 0x00}; //Hareket sensörü okunacak adres ve dummy
+int8_t xyz_data[180] ={0};//xyz verileri bu diziye alınacak sırasıyla
+int main(void)
+{
+200001c8:	b580      	push	{r7, lr}
+200001ca:	af00      	add	r7, sp, #0
+	SCB->VTOR = 0x20000000; //Vektör tablosunu RAM başlangıç adresine yükle
+200001cc:	4b19      	ldr	r3, [pc, #100]	@ (20000234 <main+0x6c>)
+200001ce:	f04f 5200 	mov.w	r2, #536870912	@ 0x20000000
+200001d2:	609a      	str	r2, [r3, #8]
+	RCC->CR |= RCC_CR_HSION; //16 MHz internal osc aç
+200001d4:	4b18      	ldr	r3, [pc, #96]	@ (20000238 <main+0x70>)
+200001d6:	681b      	ldr	r3, [r3, #0]
+200001d8:	4a17      	ldr	r2, [pc, #92]	@ (20000238 <main+0x70>)
+200001da:	f043 0301 	orr.w	r3, r3, #1
+200001de:	6013      	str	r3, [r2, #0]
+	while(!(RCC->CR & RCC_CR_HSIRDY)); //OSC hazır olana kadar bekle
+200001e0:	bf00      	nop
+200001e2:	4b15      	ldr	r3, [pc, #84]	@ (20000238 <main+0x70>)
+200001e4:	681b      	ldr	r3, [r3, #0]
+200001e6:	f003 0302 	and.w	r3, r3, #2
+200001ea:	2b00      	cmp	r3, #0
+200001ec:	d0f9      	beq.n	200001e2 <main+0x1a>
+	RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN | RCC_AHB1ENR_GPIOEEN  //GPIOA ve E saat sinyalini aç
+200001ee:	4b12      	ldr	r3, [pc, #72]	@ (20000238 <main+0x70>)
+200001f0:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+200001f2:	4a11      	ldr	r2, [pc, #68]	@ (20000238 <main+0x70>)
+200001f4:	f043 0319 	orr.w	r3, r3, #25
+200001f8:	6313      	str	r3, [r2, #48]	@ 0x30
+					| RCC_AHB1ENR_GPIODEN; //GPIOD saat sinyali aç
+	GPIOD->MODER |= (1<<(12*2)) | (1<<(13*2)) | (1<<(14*2)) | (1<<(15*2)); //PD12 13 14 15 çıkış yap
+200001fa:	4b10      	ldr	r3, [pc, #64]	@ (2000023c <main+0x74>)
+200001fc:	681b      	ldr	r3, [r3, #0]
+200001fe:	4a0f      	ldr	r2, [pc, #60]	@ (2000023c <main+0x74>)
+20000200:	f043 43aa 	orr.w	r3, r3, #1426063360	@ 0x55000000
+20000204:	6013      	str	r3, [r2, #0]
+	SPI_init(); //SPI1 Hazirla
+20000206:	f000 f81f 	bl	20000248 <SPI_init>
+	DMA_init(); //DMA hazırla
+2000020a:	f000 f8e3 	bl	200003d4 <DMA_init>
+	SPI_transmit_data(0x20, 0x47); //Power Up ve XYZ eksenini aç
+2000020e:	2147      	movs	r1, #71	@ 0x47
+20000210:	2020      	movs	r0, #32
+20000212:	f000 f879 	bl	20000308 <SPI_transmit_data>
+	DMA2->LIFCR = DMA_LIFCR_CTCIF2 | DMA_LIFCR_CTCIF3;
+20000216:	4b0a      	ldr	r3, [pc, #40]	@ (20000240 <main+0x78>)
+20000218:	f04f 6202 	mov.w	r2, #136314880	@ 0x8200000
+2000021c:	609a      	str	r2, [r3, #8]
+	TIM2_init();
+2000021e:	f000 f90d 	bl	2000043c <TIM2_init>
+	NVIC->ISER[0] |= (1<<TIM2_IRQn);
+20000222:	4b08      	ldr	r3, [pc, #32]	@ (20000244 <main+0x7c>)
+20000224:	681b      	ldr	r3, [r3, #0]
+20000226:	4a07      	ldr	r2, [pc, #28]	@ (20000244 <main+0x7c>)
+20000228:	f043 5380 	orr.w	r3, r3, #268435456	@ 0x10000000
+2000022c:	6013      	str	r3, [r2, #0]
+    while(1){
+2000022e:	bf00      	nop
+20000230:	e7fd      	b.n	2000022e <main+0x66>
+20000232:	bf00      	nop
+20000234:	e000ed00 	.word	0xe000ed00
+20000238:	40023800 	.word	0x40023800
+2000023c:	40020c00 	.word	0x40020c00
+20000240:	40026400 	.word	0x40026400
+20000244:	e000e100 	.word	0xe000e100
+
+20000248 <SPI_init>:
+    	//byte_z = SPI_receive_data(0x2D);//Xout oku
+    	//for(uint32_t i = 0 ; i<25000 ; i++);
+    }
+}
+
+void SPI_init(void){
+20000248:	b480      	push	{r7}
+2000024a:	af00      	add	r7, sp, #0
+	GPIOE->MODER |= (1<<(3*2)); //Hareket sensörünün CS pini GPIOE3
+2000024c:	4b2a      	ldr	r3, [pc, #168]	@ (200002f8 <SPI_init+0xb0>)
+2000024e:	681b      	ldr	r3, [r3, #0]
+20000250:	4a29      	ldr	r2, [pc, #164]	@ (200002f8 <SPI_init+0xb0>)
+20000252:	f043 0340 	orr.w	r3, r3, #64	@ 0x40
+20000256:	6013      	str	r3, [r2, #0]
+	GPIOE->ODR |= GPIO_ODR_OD3; //Hareket sensörü çipi seçilmedi
+20000258:	4b27      	ldr	r3, [pc, #156]	@ (200002f8 <SPI_init+0xb0>)
+2000025a:	695b      	ldr	r3, [r3, #20]
+2000025c:	4a26      	ldr	r2, [pc, #152]	@ (200002f8 <SPI_init+0xb0>)
+2000025e:	f043 0308 	orr.w	r3, r3, #8
+20000262:	6153      	str	r3, [r2, #20]
+	GPIOA->MODER |= (2<<(5*2)) | (2<<(6*2)) | (2<<(7*2)); //PA5 6 7 SPI için AF olarak ayarla
+20000264:	4b25      	ldr	r3, [pc, #148]	@ (200002fc <SPI_init+0xb4>)
+20000266:	681b      	ldr	r3, [r3, #0]
+20000268:	4a24      	ldr	r2, [pc, #144]	@ (200002fc <SPI_init+0xb4>)
+2000026a:	f443 4328 	orr.w	r3, r3, #43008	@ 0xa800
+2000026e:	6013      	str	r3, [r2, #0]
+	GPIOA->AFR[0] |= (5<<(5*4)) | (5<<(6*4)) | (5<<(7*4)); //PA5 6 7 AF5 olacak
+20000270:	4b22      	ldr	r3, [pc, #136]	@ (200002fc <SPI_init+0xb4>)
+20000272:	6a1b      	ldr	r3, [r3, #32]
+20000274:	4a21      	ldr	r2, [pc, #132]	@ (200002fc <SPI_init+0xb4>)
+20000276:	f043 43aa 	orr.w	r3, r3, #1426063360	@ 0x55000000
+2000027a:	f443 03a0 	orr.w	r3, r3, #5242880	@ 0x500000
+2000027e:	6213      	str	r3, [r2, #32]
+	RCC->APB2ENR |= RCC_APB2ENR_SPI1EN; //SPI1 i aç
+20000280:	4b1f      	ldr	r3, [pc, #124]	@ (20000300 <SPI_init+0xb8>)
+20000282:	6c5b      	ldr	r3, [r3, #68]	@ 0x44
+20000284:	4a1e      	ldr	r2, [pc, #120]	@ (20000300 <SPI_init+0xb8>)
+20000286:	f443 5380 	orr.w	r3, r3, #4096	@ 0x1000
+2000028a:	6453      	str	r3, [r2, #68]	@ 0x44
+	SPI1->CR1 |= (1<<SPI_CR1_BR_Pos); //Saat frekansı/4 = 16/4= 4MHz SPI Clock
+2000028c:	4b1d      	ldr	r3, [pc, #116]	@ (20000304 <SPI_init+0xbc>)
+2000028e:	681b      	ldr	r3, [r3, #0]
+20000290:	4a1c      	ldr	r2, [pc, #112]	@ (20000304 <SPI_init+0xbc>)
+20000292:	f043 0308 	orr.w	r3, r3, #8
+20000296:	6013      	str	r3, [r2, #0]
+	SPI1->CR1 &= (~SPI_CR1_CPOL) & (~SPI_CR1_CPHA); //CPOL ve CPHA 0
+20000298:	4b1a      	ldr	r3, [pc, #104]	@ (20000304 <SPI_init+0xbc>)
+2000029a:	681b      	ldr	r3, [r3, #0]
+2000029c:	4a19      	ldr	r2, [pc, #100]	@ (20000304 <SPI_init+0xbc>)
+2000029e:	f023 0303 	bic.w	r3, r3, #3
+200002a2:	6013      	str	r3, [r2, #0]
+	SPI1->CR1 &= ~SPI_CR1_DFF; //8 bit frame
+200002a4:	4b17      	ldr	r3, [pc, #92]	@ (20000304 <SPI_init+0xbc>)
+200002a6:	681b      	ldr	r3, [r3, #0]
+200002a8:	4a16      	ldr	r2, [pc, #88]	@ (20000304 <SPI_init+0xbc>)
+200002aa:	f423 6300 	bic.w	r3, r3, #2048	@ 0x800
+200002ae:	6013      	str	r3, [r2, #0]
+	SPI1->CR1 &= ~SPI_CR1_LSBFIRST; //MSB first olarak ayarla
+200002b0:	4b14      	ldr	r3, [pc, #80]	@ (20000304 <SPI_init+0xbc>)
+200002b2:	681b      	ldr	r3, [r3, #0]
+200002b4:	4a13      	ldr	r2, [pc, #76]	@ (20000304 <SPI_init+0xbc>)
+200002b6:	f023 0380 	bic.w	r3, r3, #128	@ 0x80
+200002ba:	6013      	str	r3, [r2, #0]
+	SPI1->CR1 |= SPI_CR1_SSM | SPI_CR1_SSI; //Yazılımsal slave yönetimi ve SS pinini serbest bırakır
+200002bc:	4b11      	ldr	r3, [pc, #68]	@ (20000304 <SPI_init+0xbc>)
+200002be:	681b      	ldr	r3, [r3, #0]
+200002c0:	4a10      	ldr	r2, [pc, #64]	@ (20000304 <SPI_init+0xbc>)
+200002c2:	f443 7340 	orr.w	r3, r3, #768	@ 0x300
+200002c6:	6013      	str	r3, [r2, #0]
+	SPI1->CR2 &= ~SPI_CR2_FRF; //SPI_TI kapalı
+200002c8:	4b0e      	ldr	r3, [pc, #56]	@ (20000304 <SPI_init+0xbc>)
+200002ca:	685b      	ldr	r3, [r3, #4]
+200002cc:	4a0d      	ldr	r2, [pc, #52]	@ (20000304 <SPI_init+0xbc>)
+200002ce:	f023 0310 	bic.w	r3, r3, #16
+200002d2:	6053      	str	r3, [r2, #4]
+	SPI1->CR2 |= SPI_CR2_RXDMAEN | SPI_CR2_TXDMAEN; //RX ve TX bufferlarını DMA ya bağla
+200002d4:	4b0b      	ldr	r3, [pc, #44]	@ (20000304 <SPI_init+0xbc>)
+200002d6:	685b      	ldr	r3, [r3, #4]
+200002d8:	4a0a      	ldr	r2, [pc, #40]	@ (20000304 <SPI_init+0xbc>)
+200002da:	f043 0303 	orr.w	r3, r3, #3
+200002de:	6053      	str	r3, [r2, #4]
+	SPI1->CR1 |= SPI_CR1_MSTR | SPI_CR1_SPE; //Master olarak ayarla ve SPI1 i aç
+200002e0:	4b08      	ldr	r3, [pc, #32]	@ (20000304 <SPI_init+0xbc>)
+200002e2:	681b      	ldr	r3, [r3, #0]
+200002e4:	4a07      	ldr	r2, [pc, #28]	@ (20000304 <SPI_init+0xbc>)
+200002e6:	f043 0344 	orr.w	r3, r3, #68	@ 0x44
+200002ea:	6013      	str	r3, [r2, #0]
+}
+200002ec:	bf00      	nop
+200002ee:	46bd      	mov	sp, r7
+200002f0:	f85d 7b04 	ldr.w	r7, [sp], #4
+200002f4:	4770      	bx	lr
+200002f6:	bf00      	nop
+200002f8:	40021000 	.word	0x40021000
+200002fc:	40020000 	.word	0x40020000
+20000300:	40023800 	.word	0x40023800
+20000304:	40013000 	.word	0x40013000
+
+20000308 <SPI_transmit_data>:
+
+void SPI_transmit_data(uint8_t addr, uint8_t tdata){
+20000308:	b580      	push	{r7, lr}
+2000030a:	b082      	sub	sp, #8
+2000030c:	af00      	add	r7, sp, #0
+2000030e:	4603      	mov	r3, r0
+20000310:	460a      	mov	r2, r1
+20000312:	71fb      	strb	r3, [r7, #7]
+20000314:	4613      	mov	r3, r2
+20000316:	71bb      	strb	r3, [r7, #6]
+	SPI_scs(1); //CS 0 yaparak aktif edilir
+20000318:	2001      	movs	r0, #1
+2000031a:	f000 f839 	bl	20000390 <SPI_scs>
+	while(!(SPI1->SR & SPI_SR_TXE)); //TxE=1 ise yani boş ise SPI DR'a veri yazılır.
+2000031e:	bf00      	nop
+20000320:	4b1a      	ldr	r3, [pc, #104]	@ (2000038c <SPI_transmit_data+0x84>)
+20000322:	689b      	ldr	r3, [r3, #8]
+20000324:	f003 0302 	and.w	r3, r3, #2
+20000328:	2b00      	cmp	r3, #0
+2000032a:	d0f9      	beq.n	20000320 <SPI_transmit_data+0x18>
+	SPI1->DR = addr & ~((1<<7) | (1<<6)); // 7. bit 0 Write modu ve 6. bit 0 tekli yazma
+2000032c:	79fb      	ldrb	r3, [r7, #7]
+2000032e:	4a17      	ldr	r2, [pc, #92]	@ (2000038c <SPI_transmit_data+0x84>)
+20000330:	f023 03c0 	bic.w	r3, r3, #192	@ 0xc0
+20000334:	60d3      	str	r3, [r2, #12]
+	while(!(SPI1->SR & SPI_SR_RXNE)); //okunan adres deki veri buffer doldurana kadar bekler
+20000336:	bf00      	nop
+20000338:	4b14      	ldr	r3, [pc, #80]	@ (2000038c <SPI_transmit_data+0x84>)
+2000033a:	689b      	ldr	r3, [r3, #8]
+2000033c:	f003 0301 	and.w	r3, r3, #1
+20000340:	2b00      	cmp	r3, #0
+20000342:	d0f9      	beq.n	20000338 <SPI_transmit_data+0x30>
+	(void) SPI1->DR; //Burada dummy byte çöpe atılır
+20000344:	4b11      	ldr	r3, [pc, #68]	@ (2000038c <SPI_transmit_data+0x84>)
+20000346:	68db      	ldr	r3, [r3, #12]
+	while(!(SPI1->SR & SPI_SR_TXE)); //TxE=1 ise yani boş ise SPI DR'a veri yazılır.
+20000348:	bf00      	nop
+2000034a:	4b10      	ldr	r3, [pc, #64]	@ (2000038c <SPI_transmit_data+0x84>)
+2000034c:	689b      	ldr	r3, [r3, #8]
+2000034e:	f003 0302 	and.w	r3, r3, #2
+20000352:	2b00      	cmp	r3, #0
+20000354:	d0f9      	beq.n	2000034a <SPI_transmit_data+0x42>
+	SPI1->DR = tdata; //yazılacak veriyi DR registerine yükler
+20000356:	4a0d      	ldr	r2, [pc, #52]	@ (2000038c <SPI_transmit_data+0x84>)
+20000358:	79bb      	ldrb	r3, [r7, #6]
+2000035a:	60d3      	str	r3, [r2, #12]
+	while(SPI1->SR & SPI_SR_BSY); //veri transferi bitene kadar bekle
+2000035c:	bf00      	nop
+2000035e:	4b0b      	ldr	r3, [pc, #44]	@ (2000038c <SPI_transmit_data+0x84>)
+20000360:	689b      	ldr	r3, [r3, #8]
+20000362:	f003 0380 	and.w	r3, r3, #128	@ 0x80
+20000366:	2b00      	cmp	r3, #0
+20000368:	d1f9      	bne.n	2000035e <SPI_transmit_data+0x56>
+	while(!(SPI1->SR & SPI_SR_RXNE)); //okunan adres deki veri buffer doldurana kadar bekler
+2000036a:	bf00      	nop
+2000036c:	4b07      	ldr	r3, [pc, #28]	@ (2000038c <SPI_transmit_data+0x84>)
+2000036e:	689b      	ldr	r3, [r3, #8]
+20000370:	f003 0301 	and.w	r3, r3, #1
+20000374:	2b00      	cmp	r3, #0
+20000376:	d0f9      	beq.n	2000036c <SPI_transmit_data+0x64>
+	(void) SPI1->DR; //Burada dummy byte çöpe atılır
+20000378:	4b04      	ldr	r3, [pc, #16]	@ (2000038c <SPI_transmit_data+0x84>)
+2000037a:	68db      	ldr	r3, [r3, #12]
+	SPI_scs(0);//CS= 1 olur chip pasif
+2000037c:	2000      	movs	r0, #0
+2000037e:	f000 f807 	bl	20000390 <SPI_scs>
+}
+20000382:	bf00      	nop
+20000384:	3708      	adds	r7, #8
+20000386:	46bd      	mov	sp, r7
+20000388:	bd80      	pop	{r7, pc}
+2000038a:	bf00      	nop
+2000038c:	40013000 	.word	0x40013000
+
+20000390 <SPI_scs>:
+	SPI_scs(0);//CS= 1 olur chip pasif
+	return SPI1->DR; //DR daki veriyi geri döner
+
+}
+
+void SPI_scs(uint8_t on_off){ //1 ise CS low yapar 0 ise CS high yapar
+20000390:	b480      	push	{r7}
+20000392:	b083      	sub	sp, #12
+20000394:	af00      	add	r7, sp, #0
+20000396:	4603      	mov	r3, r0
+20000398:	71fb      	strb	r3, [r7, #7]
+	if(on_off == 1)		//CS low ise chip aktif high ise pasif
+2000039a:	79fb      	ldrb	r3, [r7, #7]
+2000039c:	2b01      	cmp	r3, #1
+2000039e:	d106      	bne.n	200003ae <SPI_scs+0x1e>
+		GPIOE->ODR &= ~GPIO_ODR_OD3;
+200003a0:	4b0b      	ldr	r3, [pc, #44]	@ (200003d0 <SPI_scs+0x40>)
+200003a2:	695b      	ldr	r3, [r3, #20]
+200003a4:	4a0a      	ldr	r2, [pc, #40]	@ (200003d0 <SPI_scs+0x40>)
+200003a6:	f023 0308 	bic.w	r3, r3, #8
+200003aa:	6153      	str	r3, [r2, #20]
+200003ac:	e00a      	b.n	200003c4 <SPI_scs+0x34>
+	else if(on_off == 0)
+200003ae:	79fb      	ldrb	r3, [r7, #7]
+200003b0:	2b00      	cmp	r3, #0
+200003b2:	d106      	bne.n	200003c2 <SPI_scs+0x32>
+		GPIOE->ODR |= GPIO_ODR_OD3;
+200003b4:	4b06      	ldr	r3, [pc, #24]	@ (200003d0 <SPI_scs+0x40>)
+200003b6:	695b      	ldr	r3, [r3, #20]
+200003b8:	4a05      	ldr	r2, [pc, #20]	@ (200003d0 <SPI_scs+0x40>)
+200003ba:	f043 0308 	orr.w	r3, r3, #8
+200003be:	6153      	str	r3, [r2, #20]
+200003c0:	e000      	b.n	200003c4 <SPI_scs+0x34>
+	else
+		return;
+200003c2:	bf00      	nop
+}
+200003c4:	370c      	adds	r7, #12
+200003c6:	46bd      	mov	sp, r7
+200003c8:	f85d 7b04 	ldr.w	r7, [sp], #4
+200003cc:	4770      	bx	lr
+200003ce:	bf00      	nop
+200003d0:	40021000 	.word	0x40021000
+
+200003d4 <DMA_init>:
+
+void DMA_init(void){
+200003d4:	b480      	push	{r7}
+200003d6:	af00      	add	r7, sp, #0
+	/*SPI1_TX için yapılan ayarlamalar*/
+	RCC->AHB1ENR |= RCC_AHB1ENR_DMA2EN; //DMA2 aktif et
+200003d8:	4b14      	ldr	r3, [pc, #80]	@ (2000042c <DMA_init+0x58>)
+200003da:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+200003dc:	4a13      	ldr	r2, [pc, #76]	@ (2000042c <DMA_init+0x58>)
+200003de:	f443 0380 	orr.w	r3, r3, #4194304	@ 0x400000
+200003e2:	6313      	str	r3, [r2, #48]	@ 0x30
+
+	DMA2_Stream3->CR |= (3<<DMA_SxCR_CHSEL_Pos); //Stream 3 3. kanala ayarla
+200003e4:	4b12      	ldr	r3, [pc, #72]	@ (20000430 <DMA_init+0x5c>)
+200003e6:	681b      	ldr	r3, [r3, #0]
+200003e8:	4a11      	ldr	r2, [pc, #68]	@ (20000430 <DMA_init+0x5c>)
+200003ea:	f043 63c0 	orr.w	r3, r3, #100663296	@ 0x6000000
+200003ee:	6013      	str	r3, [r2, #0]
+	DMA2_Stream3->CR |= DMA_SxCR_MINC; //| DMA_SxCR_CIRC; //Hafıza her veri alışından sonra 1 arttırılır										//Dairesel modu aç
+200003f0:	4b0f      	ldr	r3, [pc, #60]	@ (20000430 <DMA_init+0x5c>)
+200003f2:	681b      	ldr	r3, [r3, #0]
+200003f4:	4a0e      	ldr	r2, [pc, #56]	@ (20000430 <DMA_init+0x5c>)
+200003f6:	f443 6380 	orr.w	r3, r3, #1024	@ 0x400
+200003fa:	6013      	str	r3, [r2, #0]
+	DMA2_Stream3->CR |= DMA_SxCR_DIR_0; //Hafızadan Çevrebirimine veri aktarılacak
+200003fc:	4b0c      	ldr	r3, [pc, #48]	@ (20000430 <DMA_init+0x5c>)
+200003fe:	681b      	ldr	r3, [r3, #0]
+20000400:	4a0b      	ldr	r2, [pc, #44]	@ (20000430 <DMA_init+0x5c>)
+20000402:	f043 0340 	orr.w	r3, r3, #64	@ 0x40
+20000406:	6013      	str	r3, [r2, #0]
+	DMA2_Stream3->PAR = (uint32_t)&SPI1->DR;//Çevre biriminin Buffer adresi belirle
+20000408:	4b09      	ldr	r3, [pc, #36]	@ (20000430 <DMA_init+0x5c>)
+2000040a:	4a0a      	ldr	r2, [pc, #40]	@ (20000434 <DMA_init+0x60>)
+2000040c:	609a      	str	r2, [r3, #8]
+
+	/*SPI1_RX için yapılan ayarlamalar*/
+	DMA2_Stream2->CR |= (3<<DMA_SxCR_CHSEL_Pos); //Stream 2 2. kanala ayarla
+2000040e:	4b0a      	ldr	r3, [pc, #40]	@ (20000438 <DMA_init+0x64>)
+20000410:	681b      	ldr	r3, [r3, #0]
+20000412:	4a09      	ldr	r2, [pc, #36]	@ (20000438 <DMA_init+0x64>)
+20000414:	f043 63c0 	orr.w	r3, r3, #100663296	@ 0x6000000
+20000418:	6013      	str	r3, [r2, #0]
+	//DMA2_Stream2->CR |= DMA_SxCR_MINC; //| DMA_SxCR_CIRC; //Stream 2 //Hafıza her veri alışından sonra 1 arttırılır
+														//Dairesel modu aç
+														//Çevrebiriminden hafızaya DIR default 00
+	DMA2_Stream2->PAR = (uint32_t)&SPI1->DR;//Tx buffer adresi
+2000041a:	4b07      	ldr	r3, [pc, #28]	@ (20000438 <DMA_init+0x64>)
+2000041c:	4a05      	ldr	r2, [pc, #20]	@ (20000434 <DMA_init+0x60>)
+2000041e:	609a      	str	r2, [r3, #8]
+	//DMA2_Stream3->CR |= DMA_SxCR_EN;
+	//DMA2_Stream2->CR |= DMA_SxCR_EN;
+}
+20000420:	bf00      	nop
+20000422:	46bd      	mov	sp, r7
+20000424:	f85d 7b04 	ldr.w	r7, [sp], #4
+20000428:	4770      	bx	lr
+2000042a:	bf00      	nop
+2000042c:	40023800 	.word	0x40023800
+20000430:	40026458 	.word	0x40026458
+20000434:	4001300c 	.word	0x4001300c
+20000438:	40026440 	.word	0x40026440
+
+2000043c <TIM2_init>:
+void TIM2_init(void){
+2000043c:	b480      	push	{r7}
+2000043e:	af00      	add	r7, sp, #0
+	RCC->APB1ENR |= RCC_APB1ENR_TIM2EN; //TIM2 aktif
+20000440:	4b11      	ldr	r3, [pc, #68]	@ (20000488 <TIM2_init+0x4c>)
+20000442:	6c1b      	ldr	r3, [r3, #64]	@ 0x40
+20000444:	4a10      	ldr	r2, [pc, #64]	@ (20000488 <TIM2_init+0x4c>)
+20000446:	f043 0301 	orr.w	r3, r3, #1
+2000044a:	6413      	str	r3, [r2, #64]	@ 0x40
+	TIM2->PSC = 15; //16MHz/16=1MHz t=1uS 10ms=10000uS 10000/1 => ARR=10000
+2000044c:	f04f 4380 	mov.w	r3, #1073741824	@ 0x40000000
+20000450:	220f      	movs	r2, #15
+20000452:	629a      	str	r2, [r3, #40]	@ 0x28
+	TIM2->ARR = 10000;
+20000454:	f04f 4380 	mov.w	r3, #1073741824	@ 0x40000000
+20000458:	f242 7210 	movw	r2, #10000	@ 0x2710
+2000045c:	62da      	str	r2, [r3, #44]	@ 0x2c
+	TIM2->DIER |= TIM_DIER_UIE; //Kesmeyi aktif et
+2000045e:	f04f 4380 	mov.w	r3, #1073741824	@ 0x40000000
+20000462:	68db      	ldr	r3, [r3, #12]
+20000464:	f04f 4280 	mov.w	r2, #1073741824	@ 0x40000000
+20000468:	f043 0301 	orr.w	r3, r3, #1
+2000046c:	60d3      	str	r3, [r2, #12]
+	TIM2->CR1 |= TIM_CR1_CEN; //sayıcı aktifleştir
+2000046e:	f04f 4380 	mov.w	r3, #1073741824	@ 0x40000000
+20000472:	681b      	ldr	r3, [r3, #0]
+20000474:	f04f 4280 	mov.w	r2, #1073741824	@ 0x40000000
+20000478:	f043 0301 	orr.w	r3, r3, #1
+2000047c:	6013      	str	r3, [r2, #0]
+}
+2000047e:	bf00      	nop
+20000480:	46bd      	mov	sp, r7
+20000482:	f85d 7b04 	ldr.w	r7, [sp], #4
+20000486:	4770      	bx	lr
+20000488:	40023800 	.word	0x40023800
+
+2000048c <TIM2_IRQHandler>:
+
+void TIM2_IRQHandler(void){
+2000048c:	b580      	push	{r7, lr}
+2000048e:	af00      	add	r7, sp, #0
+	if(TIM2->SR & TIM_SR_UIF){
+20000490:	f04f 4380 	mov.w	r3, #1073741824	@ 0x40000000
+20000494:	691b      	ldr	r3, [r3, #16]
+20000496:	f003 0301 	and.w	r3, r3, #1
+2000049a:	2b00      	cmp	r3, #0
+2000049c:	f000 80dc 	beq.w	20000658 <TIM2_IRQHandler+0x1cc>
+		SPI_scs(1);
+200004a0:	2001      	movs	r0, #1
+200004a2:	f7ff ff75 	bl	20000390 <SPI_scs>
+		DMA2_Stream3->M0AR = (uint32_t)&adress_dummy[adindex];// Verinin alınacağı dizinin adresi belirlendi
+200004a6:	4b6d      	ldr	r3, [pc, #436]	@ (2000065c <TIM2_IRQHandler+0x1d0>)
+200004a8:	781b      	ldrb	r3, [r3, #0]
+200004aa:	461a      	mov	r2, r3
+200004ac:	4b6c      	ldr	r3, [pc, #432]	@ (20000660 <TIM2_IRQHandler+0x1d4>)
+200004ae:	441a      	add	r2, r3
+200004b0:	4b6c      	ldr	r3, [pc, #432]	@ (20000664 <TIM2_IRQHandler+0x1d8>)
+200004b2:	60da      	str	r2, [r3, #12]
+		DMA2_Stream3->NDTR = 2; //SPI_Tx Tek veri atılacak
+200004b4:	4b6b      	ldr	r3, [pc, #428]	@ (20000664 <TIM2_IRQHandler+0x1d8>)
+200004b6:	2202      	movs	r2, #2
+200004b8:	605a      	str	r2, [r3, #4]
+		DMA2_Stream2->M0AR = (uint32_t)&xyz_data[dataindex];//x y z verilerinin toplanacağı dizi
+200004ba:	4b6b      	ldr	r3, [pc, #428]	@ (20000668 <TIM2_IRQHandler+0x1dc>)
+200004bc:	781b      	ldrb	r3, [r3, #0]
+200004be:	461a      	mov	r2, r3
+200004c0:	4b6a      	ldr	r3, [pc, #424]	@ (2000066c <TIM2_IRQHandler+0x1e0>)
+200004c2:	441a      	add	r2, r3
+200004c4:	4b6a      	ldr	r3, [pc, #424]	@ (20000670 <TIM2_IRQHandler+0x1e4>)
+200004c6:	60da      	str	r2, [r3, #12]
+		DMA2_Stream2->NDTR = 2; //Rx tek veri alınacak
+200004c8:	4b69      	ldr	r3, [pc, #420]	@ (20000670 <TIM2_IRQHandler+0x1e4>)
+200004ca:	2202      	movs	r2, #2
+200004cc:	605a      	str	r2, [r3, #4]
+		DMA2->LIFCR = DMA_LIFCR_CTCIF2 | DMA_LIFCR_CTCIF3; //TCIF2 ve 3 flaglarını temizle
+200004ce:	4b69      	ldr	r3, [pc, #420]	@ (20000674 <TIM2_IRQHandler+0x1e8>)
+200004d0:	f04f 6202 	mov.w	r2, #136314880	@ 0x8200000
+200004d4:	609a      	str	r2, [r3, #8]
+		DMA2_Stream2->CR |= DMA_SxCR_EN;
+200004d6:	4b66      	ldr	r3, [pc, #408]	@ (20000670 <TIM2_IRQHandler+0x1e4>)
+200004d8:	681b      	ldr	r3, [r3, #0]
+200004da:	4a65      	ldr	r2, [pc, #404]	@ (20000670 <TIM2_IRQHandler+0x1e4>)
+200004dc:	f043 0301 	orr.w	r3, r3, #1
+200004e0:	6013      	str	r3, [r2, #0]
+		DMA2_Stream3->CR |= DMA_SxCR_EN;
+200004e2:	4b60      	ldr	r3, [pc, #384]	@ (20000664 <TIM2_IRQHandler+0x1d8>)
+200004e4:	681b      	ldr	r3, [r3, #0]
+200004e6:	4a5f      	ldr	r2, [pc, #380]	@ (20000664 <TIM2_IRQHandler+0x1d8>)
+200004e8:	f043 0301 	orr.w	r3, r3, #1
+200004ec:	6013      	str	r3, [r2, #0]
+		while(!(DMA2->LISR & DMA_LISR_TCIF2));
+200004ee:	bf00      	nop
+200004f0:	4b60      	ldr	r3, [pc, #384]	@ (20000674 <TIM2_IRQHandler+0x1e8>)
+200004f2:	681b      	ldr	r3, [r3, #0]
+200004f4:	f403 1300 	and.w	r3, r3, #2097152	@ 0x200000
+200004f8:	2b00      	cmp	r3, #0
+200004fa:	d0f9      	beq.n	200004f0 <TIM2_IRQHandler+0x64>
+		SPI_scs(0);
+200004fc:	2000      	movs	r0, #0
+200004fe:	f7ff ff47 	bl	20000390 <SPI_scs>
+
+		if(dataindex % 6 == 0){
+20000502:	4b59      	ldr	r3, [pc, #356]	@ (20000668 <TIM2_IRQHandler+0x1dc>)
+20000504:	781a      	ldrb	r2, [r3, #0]
+20000506:	4b5c      	ldr	r3, [pc, #368]	@ (20000678 <TIM2_IRQHandler+0x1ec>)
+20000508:	fba3 1302 	umull	r1, r3, r3, r2
+2000050c:	0899      	lsrs	r1, r3, #2
+2000050e:	460b      	mov	r3, r1
+20000510:	005b      	lsls	r3, r3, #1
+20000512:	440b      	add	r3, r1
+20000514:	005b      	lsls	r3, r3, #1
+20000516:	1ad3      	subs	r3, r2, r3
+20000518:	b2db      	uxtb	r3, r3
+2000051a:	2b00      	cmp	r3, #0
+2000051c:	d10f      	bne.n	2000053e <TIM2_IRQHandler+0xb2>
+			xtoplam += xyz_data[dataindex];
+2000051e:	4b52      	ldr	r3, [pc, #328]	@ (20000668 <TIM2_IRQHandler+0x1dc>)
+20000520:	781b      	ldrb	r3, [r3, #0]
+20000522:	461a      	mov	r2, r3
+20000524:	4b51      	ldr	r3, [pc, #324]	@ (2000066c <TIM2_IRQHandler+0x1e0>)
+20000526:	569b      	ldrsb	r3, [r3, r2]
+20000528:	b29a      	uxth	r2, r3
+2000052a:	4b54      	ldr	r3, [pc, #336]	@ (2000067c <TIM2_IRQHandler+0x1f0>)
+2000052c:	f9b3 3000 	ldrsh.w	r3, [r3]
+20000530:	b29b      	uxth	r3, r3
+20000532:	4413      	add	r3, r2
+20000534:	b29b      	uxth	r3, r3
+20000536:	b21a      	sxth	r2, r3
+20000538:	4b50      	ldr	r3, [pc, #320]	@ (2000067c <TIM2_IRQHandler+0x1f0>)
+2000053a:	801a      	strh	r2, [r3, #0]
+2000053c:	e03a      	b.n	200005b4 <TIM2_IRQHandler+0x128>
+		}
+		else if(dataindex % 6 == 2){
+2000053e:	4b4a      	ldr	r3, [pc, #296]	@ (20000668 <TIM2_IRQHandler+0x1dc>)
+20000540:	781a      	ldrb	r2, [r3, #0]
+20000542:	4b4d      	ldr	r3, [pc, #308]	@ (20000678 <TIM2_IRQHandler+0x1ec>)
+20000544:	fba3 1302 	umull	r1, r3, r3, r2
+20000548:	0899      	lsrs	r1, r3, #2
+2000054a:	460b      	mov	r3, r1
+2000054c:	005b      	lsls	r3, r3, #1
+2000054e:	440b      	add	r3, r1
+20000550:	005b      	lsls	r3, r3, #1
+20000552:	1ad3      	subs	r3, r2, r3
+20000554:	b2db      	uxtb	r3, r3
+20000556:	2b02      	cmp	r3, #2
+20000558:	d10f      	bne.n	2000057a <TIM2_IRQHandler+0xee>
+			ytoplam += xyz_data[dataindex];
+2000055a:	4b43      	ldr	r3, [pc, #268]	@ (20000668 <TIM2_IRQHandler+0x1dc>)
+2000055c:	781b      	ldrb	r3, [r3, #0]
+2000055e:	461a      	mov	r2, r3
+20000560:	4b42      	ldr	r3, [pc, #264]	@ (2000066c <TIM2_IRQHandler+0x1e0>)
+20000562:	569b      	ldrsb	r3, [r3, r2]
+20000564:	b29a      	uxth	r2, r3
+20000566:	4b46      	ldr	r3, [pc, #280]	@ (20000680 <TIM2_IRQHandler+0x1f4>)
+20000568:	f9b3 3000 	ldrsh.w	r3, [r3]
+2000056c:	b29b      	uxth	r3, r3
+2000056e:	4413      	add	r3, r2
+20000570:	b29b      	uxth	r3, r3
+20000572:	b21a      	sxth	r2, r3
+20000574:	4b42      	ldr	r3, [pc, #264]	@ (20000680 <TIM2_IRQHandler+0x1f4>)
+20000576:	801a      	strh	r2, [r3, #0]
+20000578:	e01c      	b.n	200005b4 <TIM2_IRQHandler+0x128>
+		}
+		else if(dataindex % 6 == 4){
+2000057a:	4b3b      	ldr	r3, [pc, #236]	@ (20000668 <TIM2_IRQHandler+0x1dc>)
+2000057c:	781a      	ldrb	r2, [r3, #0]
+2000057e:	4b3e      	ldr	r3, [pc, #248]	@ (20000678 <TIM2_IRQHandler+0x1ec>)
+20000580:	fba3 1302 	umull	r1, r3, r3, r2
+20000584:	0899      	lsrs	r1, r3, #2
+20000586:	460b      	mov	r3, r1
+20000588:	005b      	lsls	r3, r3, #1
+2000058a:	440b      	add	r3, r1
+2000058c:	005b      	lsls	r3, r3, #1
+2000058e:	1ad3      	subs	r3, r2, r3
+20000590:	b2db      	uxtb	r3, r3
+20000592:	2b04      	cmp	r3, #4
+20000594:	d10e      	bne.n	200005b4 <TIM2_IRQHandler+0x128>
+			ztoplam += xyz_data[dataindex];
+20000596:	4b34      	ldr	r3, [pc, #208]	@ (20000668 <TIM2_IRQHandler+0x1dc>)
+20000598:	781b      	ldrb	r3, [r3, #0]
+2000059a:	461a      	mov	r2, r3
+2000059c:	4b33      	ldr	r3, [pc, #204]	@ (2000066c <TIM2_IRQHandler+0x1e0>)
+2000059e:	569b      	ldrsb	r3, [r3, r2]
+200005a0:	b29a      	uxth	r2, r3
+200005a2:	4b38      	ldr	r3, [pc, #224]	@ (20000684 <TIM2_IRQHandler+0x1f8>)
+200005a4:	f9b3 3000 	ldrsh.w	r3, [r3]
+200005a8:	b29b      	uxth	r3, r3
+200005aa:	4413      	add	r3, r2
+200005ac:	b29b      	uxth	r3, r3
+200005ae:	b21a      	sxth	r2, r3
+200005b0:	4b34      	ldr	r3, [pc, #208]	@ (20000684 <TIM2_IRQHandler+0x1f8>)
+200005b2:	801a      	strh	r2, [r3, #0]
+		}
+
+		adindex +=2;
+200005b4:	4b29      	ldr	r3, [pc, #164]	@ (2000065c <TIM2_IRQHandler+0x1d0>)
+200005b6:	781b      	ldrb	r3, [r3, #0]
+200005b8:	3302      	adds	r3, #2
+200005ba:	b2da      	uxtb	r2, r3
+200005bc:	4b27      	ldr	r3, [pc, #156]	@ (2000065c <TIM2_IRQHandler+0x1d0>)
+200005be:	701a      	strb	r2, [r3, #0]
+		dataindex +=2;
+200005c0:	4b29      	ldr	r3, [pc, #164]	@ (20000668 <TIM2_IRQHandler+0x1dc>)
+200005c2:	781b      	ldrb	r3, [r3, #0]
+200005c4:	3302      	adds	r3, #2
+200005c6:	b2da      	uxtb	r2, r3
+200005c8:	4b27      	ldr	r3, [pc, #156]	@ (20000668 <TIM2_IRQHandler+0x1dc>)
+200005ca:	701a      	strb	r2, [r3, #0]
+
+		if(adindex >= 6)adindex = 0;
+200005cc:	4b23      	ldr	r3, [pc, #140]	@ (2000065c <TIM2_IRQHandler+0x1d0>)
+200005ce:	781b      	ldrb	r3, [r3, #0]
+200005d0:	2b05      	cmp	r3, #5
+200005d2:	d902      	bls.n	200005da <TIM2_IRQHandler+0x14e>
+200005d4:	4b21      	ldr	r3, [pc, #132]	@ (2000065c <TIM2_IRQHandler+0x1d0>)
+200005d6:	2200      	movs	r2, #0
+200005d8:	701a      	strb	r2, [r3, #0]
+		if(dataindex >= 180){
+200005da:	4b23      	ldr	r3, [pc, #140]	@ (20000668 <TIM2_IRQHandler+0x1dc>)
+200005dc:	781b      	ldrb	r3, [r3, #0]
+200005de:	2bb3      	cmp	r3, #179	@ 0xb3
+200005e0:	d932      	bls.n	20000648 <TIM2_IRQHandler+0x1bc>
+			byte_x = (xtoplam / 30);
+200005e2:	4b26      	ldr	r3, [pc, #152]	@ (2000067c <TIM2_IRQHandler+0x1f0>)
+200005e4:	f9b3 3000 	ldrsh.w	r3, [r3]
+200005e8:	4a27      	ldr	r2, [pc, #156]	@ (20000688 <TIM2_IRQHandler+0x1fc>)
+200005ea:	fb82 1203 	smull	r1, r2, r2, r3
+200005ee:	441a      	add	r2, r3
+200005f0:	1112      	asrs	r2, r2, #4
+200005f2:	17db      	asrs	r3, r3, #31
+200005f4:	1ad3      	subs	r3, r2, r3
+200005f6:	b21a      	sxth	r2, r3
+200005f8:	4b24      	ldr	r3, [pc, #144]	@ (2000068c <TIM2_IRQHandler+0x200>)
+200005fa:	801a      	strh	r2, [r3, #0]
+			byte_y = (ytoplam / 30);
+200005fc:	4b20      	ldr	r3, [pc, #128]	@ (20000680 <TIM2_IRQHandler+0x1f4>)
+200005fe:	f9b3 3000 	ldrsh.w	r3, [r3]
+20000602:	4a21      	ldr	r2, [pc, #132]	@ (20000688 <TIM2_IRQHandler+0x1fc>)
+20000604:	fb82 1203 	smull	r1, r2, r2, r3
+20000608:	441a      	add	r2, r3
+2000060a:	1112      	asrs	r2, r2, #4
+2000060c:	17db      	asrs	r3, r3, #31
+2000060e:	1ad3      	subs	r3, r2, r3
+20000610:	b21a      	sxth	r2, r3
+20000612:	4b1f      	ldr	r3, [pc, #124]	@ (20000690 <TIM2_IRQHandler+0x204>)
+20000614:	801a      	strh	r2, [r3, #0]
+			byte_z = (ztoplam / 30);
+20000616:	4b1b      	ldr	r3, [pc, #108]	@ (20000684 <TIM2_IRQHandler+0x1f8>)
+20000618:	f9b3 3000 	ldrsh.w	r3, [r3]
+2000061c:	4a1a      	ldr	r2, [pc, #104]	@ (20000688 <TIM2_IRQHandler+0x1fc>)
+2000061e:	fb82 1203 	smull	r1, r2, r2, r3
+20000622:	441a      	add	r2, r3
+20000624:	1112      	asrs	r2, r2, #4
+20000626:	17db      	asrs	r3, r3, #31
+20000628:	1ad3      	subs	r3, r2, r3
+2000062a:	b21a      	sxth	r2, r3
+2000062c:	4b19      	ldr	r3, [pc, #100]	@ (20000694 <TIM2_IRQHandler+0x208>)
+2000062e:	801a      	strh	r2, [r3, #0]
+			xtoplam=0;
+20000630:	4b12      	ldr	r3, [pc, #72]	@ (2000067c <TIM2_IRQHandler+0x1f0>)
+20000632:	2200      	movs	r2, #0
+20000634:	801a      	strh	r2, [r3, #0]
+			ytoplam=0;
+20000636:	4b12      	ldr	r3, [pc, #72]	@ (20000680 <TIM2_IRQHandler+0x1f4>)
+20000638:	2200      	movs	r2, #0
+2000063a:	801a      	strh	r2, [r3, #0]
+			ztoplam=0;
+2000063c:	4b11      	ldr	r3, [pc, #68]	@ (20000684 <TIM2_IRQHandler+0x1f8>)
+2000063e:	2200      	movs	r2, #0
+20000640:	801a      	strh	r2, [r3, #0]
+			dataindex = 0;
+20000642:	4b09      	ldr	r3, [pc, #36]	@ (20000668 <TIM2_IRQHandler+0x1dc>)
+20000644:	2200      	movs	r2, #0
+20000646:	701a      	strb	r2, [r3, #0]
+		}
+		TIM2->SR |= (1<<TIM_SR_UIF_Pos); //Update interrupt flag temizle
+20000648:	f04f 4380 	mov.w	r3, #1073741824	@ 0x40000000
+2000064c:	691b      	ldr	r3, [r3, #16]
+2000064e:	f04f 4280 	mov.w	r2, #1073741824	@ 0x40000000
+20000652:	f043 0301 	orr.w	r3, r3, #1
+20000656:	6113      	str	r3, [r2, #16]
+	}
+}
+20000658:	bf00      	nop
+2000065a:	bd80      	pop	{r7, pc}
+2000065c:	200007a8 	.word	0x200007a8
+20000660:	20000778 	.word	0x20000778
+20000664:	40026458 	.word	0x40026458
+20000668:	200007a9 	.word	0x200007a9
+2000066c:	200007ac 	.word	0x200007ac
+20000670:	40026440 	.word	0x40026440
+20000674:	40026400 	.word	0x40026400
+20000678:	aaaaaaab 	.word	0xaaaaaaab
+2000067c:	200007a2 	.word	0x200007a2
+20000680:	200007a4 	.word	0x200007a4
+20000684:	200007a6 	.word	0x200007a6
+20000688:	88888889 	.word	0x88888889
+2000068c:	2000079c 	.word	0x2000079c
+20000690:	2000079e 	.word	0x2000079e
+20000694:	200007a0 	.word	0x200007a0
+
+20000698 <SystemInit>:
+  *         configuration.
+  * @param  None
+  * @retval None
+  */
+void SystemInit(void)
+{
+20000698:	b480      	push	{r7}
+2000069a:	af00      	add	r7, sp, #0
+  /* FPU settings ------------------------------------------------------------*/
+  #if (__FPU_PRESENT == 1) && (__FPU_USED == 1)
+    SCB->CPACR |= ((3UL << 10*2)|(3UL << 11*2));  /* set CP10 and CP11 Full Access */
+2000069c:	4b06      	ldr	r3, [pc, #24]	@ (200006b8 <SystemInit+0x20>)
+2000069e:	f8d3 3088 	ldr.w	r3, [r3, #136]	@ 0x88
+200006a2:	4a05      	ldr	r2, [pc, #20]	@ (200006b8 <SystemInit+0x20>)
+200006a4:	f443 0370 	orr.w	r3, r3, #15728640	@ 0xf00000
+200006a8:	f8c2 3088 	str.w	r3, [r2, #136]	@ 0x88
+
+  /* Configure the Vector Table location -------------------------------------*/
+#if defined(USER_VECT_TAB_ADDRESS)
+  SCB->VTOR = VECT_TAB_BASE_ADDRESS | VECT_TAB_OFFSET; /* Vector Table Relocation in Internal SRAM */
+#endif /* USER_VECT_TAB_ADDRESS */
+}
+200006ac:	bf00      	nop
+200006ae:	46bd      	mov	sp, r7
+200006b0:	f85d 7b04 	ldr.w	r7, [sp], #4
+200006b4:	4770      	bx	lr
+200006b6:	bf00      	nop
+200006b8:	e000ed00 	.word	0xe000ed00
+
+200006bc <Reset_Handler>:
+
+  .section .text.Reset_Handler
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+  ldr   r0, =_estack
+200006bc:	480d      	ldr	r0, [pc, #52]	@ (200006f4 <LoopForever+0x2>)
+  mov   sp, r0          /* set stack pointer */
+200006be:	4685      	mov	sp, r0
+/* Call the clock system initialization function.*/
+  bl  SystemInit
+200006c0:	f7ff ffea 	bl	20000698 <SystemInit>
+
+/* Copy the data segment initializers from flash to SRAM */
+  ldr r0, =_sdata
+200006c4:	480c      	ldr	r0, [pc, #48]	@ (200006f8 <LoopForever+0x6>)
+  ldr r1, =_edata
+200006c6:	490d      	ldr	r1, [pc, #52]	@ (200006fc <LoopForever+0xa>)
+  ldr r2, =_sidata
+200006c8:	4a0d      	ldr	r2, [pc, #52]	@ (20000700 <LoopForever+0xe>)
+  movs r3, #0
+200006ca:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+200006cc:	e002      	b.n	200006d4 <LoopCopyDataInit>
+
+200006ce <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+200006ce:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+200006d0:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+200006d2:	3304      	adds	r3, #4
+
+200006d4 <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+200006d4:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+200006d6:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+200006d8:	d3f9      	bcc.n	200006ce <CopyDataInit>
+
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+200006da:	4a0a      	ldr	r2, [pc, #40]	@ (20000704 <LoopForever+0x12>)
+  ldr r4, =_ebss
+200006dc:	4c0a      	ldr	r4, [pc, #40]	@ (20000708 <LoopForever+0x16>)
+  movs r3, #0
+200006de:	2300      	movs	r3, #0
+  b LoopFillZerobss
+200006e0:	e001      	b.n	200006e6 <LoopFillZerobss>
+
+200006e2 <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+200006e2:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+200006e4:	3204      	adds	r2, #4
+
+200006e6 <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+200006e6:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+200006e8:	d3fb      	bcc.n	200006e2 <FillZerobss>
+
+
+/* Call static constructors */
+  bl __libc_init_array
+200006ea:	f000 f811 	bl	20000710 <__libc_init_array>
+/* Call the application's entry point.*/
+
+  bl main
+200006ee:	f7ff fd6b 	bl	200001c8 <main>
+
+200006f2 <LoopForever>:
+
+LoopForever:
+  b LoopForever
+200006f2:	e7fe      	b.n	200006f2 <LoopForever>
+  ldr   r0, =_estack
+200006f4:	20020000 	.word	0x20020000
+  ldr r0, =_sdata
+200006f8:	20000778 	.word	0x20000778
+  ldr r1, =_edata
+200006fc:	20000780 	.word	0x20000780
+  ldr r2, =_sidata
+20000700:	20000778 	.word	0x20000778
+  ldr r2, =_sbss
+20000704:	20000780 	.word	0x20000780
+  ldr r4, =_ebss
+20000708:	20000860 	.word	0x20000860
+
+2000070c <ADC_IRQHandler>:
+ * @retval : None
+*/
+  .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+2000070c:	e7fe      	b.n	2000070c <ADC_IRQHandler>
+	...
+
+20000710 <__libc_init_array>:
+20000710:	b570      	push	{r4, r5, r6, lr}
+20000712:	4b0d      	ldr	r3, [pc, #52]	@ (20000748 <__libc_init_array+0x38>)
+20000714:	4d0d      	ldr	r5, [pc, #52]	@ (2000074c <__libc_init_array+0x3c>)
+20000716:	1b5b      	subs	r3, r3, r5
+20000718:	109c      	asrs	r4, r3, #2
+2000071a:	2600      	movs	r6, #0
+2000071c:	42a6      	cmp	r6, r4
+2000071e:	d109      	bne.n	20000734 <__libc_init_array+0x24>
+20000720:	f000 f81a 	bl	20000758 <_init>
+20000724:	4d0a      	ldr	r5, [pc, #40]	@ (20000750 <__libc_init_array+0x40>)
+20000726:	4b0b      	ldr	r3, [pc, #44]	@ (20000754 <__libc_init_array+0x44>)
+20000728:	1b5b      	subs	r3, r3, r5
+2000072a:	109c      	asrs	r4, r3, #2
+2000072c:	2600      	movs	r6, #0
+2000072e:	42a6      	cmp	r6, r4
+20000730:	d105      	bne.n	2000073e <__libc_init_array+0x2e>
+20000732:	bd70      	pop	{r4, r5, r6, pc}
+20000734:	f855 3b04 	ldr.w	r3, [r5], #4
+20000738:	4798      	blx	r3
+2000073a:	3601      	adds	r6, #1
+2000073c:	e7ee      	b.n	2000071c <__libc_init_array+0xc>
+2000073e:	f855 3b04 	ldr.w	r3, [r5], #4
+20000742:	4798      	blx	r3
+20000744:	3601      	adds	r6, #1
+20000746:	e7f2      	b.n	2000072e <__libc_init_array+0x1e>
+20000748:	20000770 	.word	0x20000770
+2000074c:	20000770 	.word	0x20000770
+20000750:	20000770 	.word	0x20000770
+20000754:	20000774 	.word	0x20000774
+
+20000758 <_init>:
+20000758:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+2000075a:	bf00      	nop
+2000075c:	bcf8      	pop	{r3, r4, r5, r6, r7}
+2000075e:	bc08      	pop	{r3}
+20000760:	469e      	mov	lr, r3
+20000762:	4770      	bx	lr
+
+20000764 <_fini>:
+20000764:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+20000766:	bf00      	nop
+20000768:	bcf8      	pop	{r3, r4, r5, r6, r7}
+2000076a:	bc08      	pop	{r3}
+2000076c:	469e      	mov	lr, r3
+2000076e:	4770      	bx	lr

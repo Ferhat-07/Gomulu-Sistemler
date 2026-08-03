@@ -1,0 +1,8 @@
+../Src/main.c:41:5:main	2
+../Src/main.c:63:6:SPI_init	1
+../Src/main.c:79:6:SPI_transmit_data	6
+../Src/main.c:93:9:SPI_receive_data	5
+../Src/main.c:111:6:SPI_scs	3
+../Src/main.c:120:6:DMA_init	1
+../Src/main.c:138:6:TIM2_init	1
+../Src/main.c:146:6:TIM2_IRQHandler	8

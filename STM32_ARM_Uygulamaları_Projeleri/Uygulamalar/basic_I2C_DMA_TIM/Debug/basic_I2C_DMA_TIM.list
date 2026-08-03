@@ -1,0 +1,541 @@
+
+basic_I2C_DMA_TIM.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   00000188  20000000  20000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         000002fc  20000188  20000188  00001188  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000000  20000484  2000048c  0000148c  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  3 .ARM.extab    00000000  20000484  20000484  0000148c  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000000  20000484  20000484  0000148c  2**0
+                  CONTENTS, READONLY
+  5 .preinit_array 00000000  20000484  2000048c  0000148c  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  20000484  20000484  00001484  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  20000488  20000488  00001488  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000000  2000048c  2000048c  0000148c  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .ccmram       00000000  10000000  10000000  0000148c  2**0
+                  CONTENTS
+ 10 .bss          00000020  2000048c  2000048c  0000148c  2**2
+                  ALLOC
+ 11 ._user_heap_stack 00000604  200004ac  200004ac  0000148c  2**0
+                  ALLOC
+ 12 .ARM.attributes 00000030  00000000  00000000  0000148c  2**0
+                  CONTENTS, READONLY
+ 13 .debug_info   00000ae7  00000000  00000000  000014bc  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_abbrev 00000224  00000000  00000000  00001fa3  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_aranges 00000080  00000000  00000000  000021c8  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_rnglists 00000054  00000000  00000000  00002248  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_macro  000182a8  00000000  00000000  0000229c  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_line   00000d1d  00000000  00000000  0001a544  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .debug_str    00088607  00000000  00000000  0001b261  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 20 .comment      00000043  00000000  00000000  000a3868  2**0
+                  CONTENTS, READONLY
+ 21 .debug_frame  000000e0  00000000  00000000  000a38ac  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 22 .debug_line_str 00000068  00000000  00000000  000a398c  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+20000188 <__do_global_dtors_aux>:
+20000188:	b510      	push	{r4, lr}
+2000018a:	4c05      	ldr	r4, [pc, #20]	@ (200001a0 <__do_global_dtors_aux+0x18>)
+2000018c:	7823      	ldrb	r3, [r4, #0]
+2000018e:	b933      	cbnz	r3, 2000019e <__do_global_dtors_aux+0x16>
+20000190:	4b04      	ldr	r3, [pc, #16]	@ (200001a4 <__do_global_dtors_aux+0x1c>)
+20000192:	b113      	cbz	r3, 2000019a <__do_global_dtors_aux+0x12>
+20000194:	4804      	ldr	r0, [pc, #16]	@ (200001a8 <__do_global_dtors_aux+0x20>)
+20000196:	f3af 8000 	nop.w
+2000019a:	2301      	movs	r3, #1
+2000019c:	7023      	strb	r3, [r4, #0]
+2000019e:	bd10      	pop	{r4, pc}
+200001a0:	2000048c 	.word	0x2000048c
+200001a4:	00000000 	.word	0x00000000
+200001a8:	2000046c 	.word	0x2000046c
+
+200001ac <frame_dummy>:
+200001ac:	b508      	push	{r3, lr}
+200001ae:	4b03      	ldr	r3, [pc, #12]	@ (200001bc <frame_dummy+0x10>)
+200001b0:	b11b      	cbz	r3, 200001ba <frame_dummy+0xe>
+200001b2:	4903      	ldr	r1, [pc, #12]	@ (200001c0 <frame_dummy+0x14>)
+200001b4:	4803      	ldr	r0, [pc, #12]	@ (200001c4 <frame_dummy+0x18>)
+200001b6:	f3af 8000 	nop.w
+200001ba:	bd08      	pop	{r3, pc}
+200001bc:	00000000 	.word	0x00000000
+200001c0:	20000490 	.word	0x20000490
+200001c4:	2000046c 	.word	0x2000046c
+
+200001c8 <main>:
+#endif
+void I2C_init(void);
+void I2C_example_read(void);
+uint8_t alinan_veri = 0;
+int main(void)
+{
+200001c8:	b580      	push	{r7, lr}
+200001ca:	af00      	add	r7, sp, #0
+	SCB->VTOR = 0x20000000; //Vectör tablosunu rame geçir
+200001cc:	4b17      	ldr	r3, [pc, #92]	@ (2000022c <main+0x64>)
+200001ce:	f04f 5200 	mov.w	r2, #536870912	@ 0x20000000
+200001d2:	609a      	str	r2, [r3, #8]
+	RCC->CR |= RCC_CR_HSION; //16Mhz internal osilatörü aç
+200001d4:	4b16      	ldr	r3, [pc, #88]	@ (20000230 <main+0x68>)
+200001d6:	681b      	ldr	r3, [r3, #0]
+200001d8:	4a15      	ldr	r2, [pc, #84]	@ (20000230 <main+0x68>)
+200001da:	f043 0301 	orr.w	r3, r3, #1
+200001de:	6013      	str	r3, [r2, #0]
+	while(!(RCC->CR & (1<<RCC_CR_HSIRDY_Pos))); //HSI Hazır olana kadar bekle
+200001e0:	bf00      	nop
+200001e2:	4b13      	ldr	r3, [pc, #76]	@ (20000230 <main+0x68>)
+200001e4:	681b      	ldr	r3, [r3, #0]
+200001e6:	f003 0302 	and.w	r3, r3, #2
+200001ea:	2b00      	cmp	r3, #0
+200001ec:	d0f9      	beq.n	200001e2 <main+0x1a>
+	RCC->AHB1ENR |= RCC_AHB1ENR_GPIODEN ; //GPIOD nin saat sinyalini aç
+200001ee:	4b10      	ldr	r3, [pc, #64]	@ (20000230 <main+0x68>)
+200001f0:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+200001f2:	4a0f      	ldr	r2, [pc, #60]	@ (20000230 <main+0x68>)
+200001f4:	f043 0308 	orr.w	r3, r3, #8
+200001f8:	6313      	str	r3, [r2, #48]	@ 0x30
+	GPIOD->MODER |= (1<<(12*2)) | (1<<(13*2)) | (1<<(14*2)) | (1<<(15*2)); //PD 12 13 14 15 çıkış yap
+200001fa:	4b0e      	ldr	r3, [pc, #56]	@ (20000234 <main+0x6c>)
+200001fc:	681b      	ldr	r3, [r3, #0]
+200001fe:	4a0d      	ldr	r2, [pc, #52]	@ (20000234 <main+0x6c>)
+20000200:	f043 43aa 	orr.w	r3, r3, #1426063360	@ 0x55000000
+20000204:	6013      	str	r3, [r2, #0]
+	GPIOD->MODER |= (1 << GPIO_MODER_MODER4_Pos); // PD4 çıkış
+20000206:	4b0b      	ldr	r3, [pc, #44]	@ (20000234 <main+0x6c>)
+20000208:	681b      	ldr	r3, [r3, #0]
+2000020a:	4a0a      	ldr	r2, [pc, #40]	@ (20000234 <main+0x6c>)
+2000020c:	f443 7380 	orr.w	r3, r3, #256	@ 0x100
+20000210:	6013      	str	r3, [r2, #0]
+	GPIOD->BSRR |= GPIO_BSRR_BS_4; // PD4 = 1 yapılıdı çip uyandı
+20000212:	4b08      	ldr	r3, [pc, #32]	@ (20000234 <main+0x6c>)
+20000214:	699b      	ldr	r3, [r3, #24]
+20000216:	4a07      	ldr	r2, [pc, #28]	@ (20000234 <main+0x6c>)
+20000218:	f043 0310 	orr.w	r3, r3, #16
+2000021c:	6193      	str	r3, [r2, #24]
+	I2C_init();
+2000021e:	f000 f80b 	bl	20000238 <I2C_init>
+	I2C_example_read();
+20000222:	f000 f855 	bl	200002d0 <I2C_example_read>
+    while(1){
+20000226:	bf00      	nop
+20000228:	e7fd      	b.n	20000226 <main+0x5e>
+2000022a:	bf00      	nop
+2000022c:	e000ed00 	.word	0xe000ed00
+20000230:	40023800 	.word	0x40023800
+20000234:	40020c00 	.word	0x40020c00
+
+20000238 <I2C_init>:
+
+    }
+}
+void I2C_init(void){
+20000238:	b480      	push	{r7}
+2000023a:	af00      	add	r7, sp, #0
+	RCC->AHB1ENR |= RCC_AHB1ENR_GPIOBEN; //GPIOB nin saat sinyalini aç
+2000023c:	4b21      	ldr	r3, [pc, #132]	@ (200002c4 <I2C_init+0x8c>)
+2000023e:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+20000240:	4a20      	ldr	r2, [pc, #128]	@ (200002c4 <I2C_init+0x8c>)
+20000242:	f043 0302 	orr.w	r3, r3, #2
+20000246:	6313      	str	r3, [r2, #48]	@ 0x30
+	GPIOB->MODER |= (2<<(6*2)) | (2<<(9*2)); //PB6 ve 9 Alternatif fonksiyon
+20000248:	4b1f      	ldr	r3, [pc, #124]	@ (200002c8 <I2C_init+0x90>)
+2000024a:	681b      	ldr	r3, [r3, #0]
+2000024c:	4a1e      	ldr	r2, [pc, #120]	@ (200002c8 <I2C_init+0x90>)
+2000024e:	f443 2302 	orr.w	r3, r3, #532480	@ 0x82000
+20000252:	6013      	str	r3, [r2, #0]
+	GPIOB->OTYPER |= GPIO_OTYPER_OT6 | GPIO_OTYPER_OT9; //PB6 ve 9 u open drain yap
+20000254:	4b1c      	ldr	r3, [pc, #112]	@ (200002c8 <I2C_init+0x90>)
+20000256:	685b      	ldr	r3, [r3, #4]
+20000258:	4a1b      	ldr	r2, [pc, #108]	@ (200002c8 <I2C_init+0x90>)
+2000025a:	f443 7310 	orr.w	r3, r3, #576	@ 0x240
+2000025e:	6053      	str	r3, [r2, #4]
+	GPIOB->AFR[0] |= (4<<(6*4)); //PB6 AF4 yapıldı I2C fonksiyonu seçildi
+20000260:	4b19      	ldr	r3, [pc, #100]	@ (200002c8 <I2C_init+0x90>)
+20000262:	6a1b      	ldr	r3, [r3, #32]
+20000264:	4a18      	ldr	r2, [pc, #96]	@ (200002c8 <I2C_init+0x90>)
+20000266:	f043 6380 	orr.w	r3, r3, #67108864	@ 0x4000000
+2000026a:	6213      	str	r3, [r2, #32]
+	GPIOB->AFR[1] |= (4<<(1*4)); //PB9 AF4 yapıldı I2C fonksiyonu açıldı
+2000026c:	4b16      	ldr	r3, [pc, #88]	@ (200002c8 <I2C_init+0x90>)
+2000026e:	6a5b      	ldr	r3, [r3, #36]	@ 0x24
+20000270:	4a15      	ldr	r2, [pc, #84]	@ (200002c8 <I2C_init+0x90>)
+20000272:	f043 0340 	orr.w	r3, r3, #64	@ 0x40
+20000276:	6253      	str	r3, [r2, #36]	@ 0x24
+	RCC->APB1ENR |= RCC_APB1ENR_I2C1EN; //I2C 1 in saat sinyalini aç
+20000278:	4b12      	ldr	r3, [pc, #72]	@ (200002c4 <I2C_init+0x8c>)
+2000027a:	6c1b      	ldr	r3, [r3, #64]	@ 0x40
+2000027c:	4a11      	ldr	r2, [pc, #68]	@ (200002c4 <I2C_init+0x8c>)
+2000027e:	f443 1300 	orr.w	r3, r3, #2097152	@ 0x200000
+20000282:	6413      	str	r3, [r2, #64]	@ 0x40
+	I2C1->CR2 |= (4<<I2C_CR2_FREQ_Pos); //I2C frekansı 4MHz
+20000284:	4b11      	ldr	r3, [pc, #68]	@ (200002cc <I2C_init+0x94>)
+20000286:	685b      	ldr	r3, [r3, #4]
+20000288:	4a10      	ldr	r2, [pc, #64]	@ (200002cc <I2C_init+0x94>)
+2000028a:	f043 0304 	orr.w	r3, r3, #4
+2000028e:	6053      	str	r3, [r2, #4]
+	I2C1->CCR &= ~I2C_CCR_FS; //Sm mod I2C
+20000290:	4b0e      	ldr	r3, [pc, #56]	@ (200002cc <I2C_init+0x94>)
+20000292:	69db      	ldr	r3, [r3, #28]
+20000294:	4a0d      	ldr	r2, [pc, #52]	@ (200002cc <I2C_init+0x94>)
+20000296:	f423 4300 	bic.w	r3, r3, #32768	@ 0x8000
+2000029a:	61d3      	str	r3, [r2, #28]
+	I2C1->TRISE = 5; // Maximum Rise Time 1000ns / (1/4Mhz(RCC_CR2_FREQ)) = 1000/250 = 4 +1 = 5
+2000029c:	4b0b      	ldr	r3, [pc, #44]	@ (200002cc <I2C_init+0x94>)
+2000029e:	2205      	movs	r2, #5
+200002a0:	621a      	str	r2, [r3, #32]
+	I2C1-> CCR |= (20<<I2C_CCR_CCR_Pos); //100 Khz için  Sm Mode Thigh = Tlow = CCR*Tpclk
+200002a2:	4b0a      	ldr	r3, [pc, #40]	@ (200002cc <I2C_init+0x94>)
+200002a4:	69db      	ldr	r3, [r3, #28]
+200002a6:	4a09      	ldr	r2, [pc, #36]	@ (200002cc <I2C_init+0x94>)
+200002a8:	f043 0314 	orr.w	r3, r3, #20
+200002ac:	61d3      	str	r3, [r2, #28]
+										//1/100KHz = 10uS 5 uS high = 5 uS low CCR * Tpclk = 5uS
+										//CCR = 5000nS/250nS = 20
+	I2C1->CR1 |= I2C_CR1_PE; //I2C çevre birimini aç
+200002ae:	4b07      	ldr	r3, [pc, #28]	@ (200002cc <I2C_init+0x94>)
+200002b0:	681b      	ldr	r3, [r3, #0]
+200002b2:	4a06      	ldr	r2, [pc, #24]	@ (200002cc <I2C_init+0x94>)
+200002b4:	f043 0301 	orr.w	r3, r3, #1
+200002b8:	6013      	str	r3, [r2, #0]
+}
+200002ba:	bf00      	nop
+200002bc:	46bd      	mov	sp, r7
+200002be:	f85d 7b04 	ldr.w	r7, [sp], #4
+200002c2:	4770      	bx	lr
+200002c4:	40023800 	.word	0x40023800
+200002c8:	40020400 	.word	0x40020400
+200002cc:	40005400 	.word	0x40005400
+
+200002d0 <I2C_example_read>:
+void I2C_example_read(void){
+200002d0:	b480      	push	{r7}
+200002d2:	af00      	add	r7, sp, #0
+
+	I2C1->CR1 |= I2C_CR1_START; //İletişimi başlatma koşulu
+200002d4:	4b33      	ldr	r3, [pc, #204]	@ (200003a4 <I2C_example_read+0xd4>)
+200002d6:	681b      	ldr	r3, [r3, #0]
+200002d8:	4a32      	ldr	r2, [pc, #200]	@ (200003a4 <I2C_example_read+0xd4>)
+200002da:	f443 7380 	orr.w	r3, r3, #256	@ 0x100
+200002de:	6013      	str	r3, [r2, #0]
+	while(!(I2C1->SR1 & (1 << I2C_SR1_SB_Pos))); //Start koşulu oluşana kadar
+200002e0:	bf00      	nop
+200002e2:	4b30      	ldr	r3, [pc, #192]	@ (200003a4 <I2C_example_read+0xd4>)
+200002e4:	695b      	ldr	r3, [r3, #20]
+200002e6:	f003 0301 	and.w	r3, r3, #1
+200002ea:	2b00      	cmp	r3, #0
+200002ec:	d0f9      	beq.n	200002e2 <I2C_example_read+0x12>
+	(void)I2C1->SR1; //SB bitini temizle
+200002ee:	4b2d      	ldr	r3, [pc, #180]	@ (200003a4 <I2C_example_read+0xd4>)
+200002f0:	695b      	ldr	r3, [r3, #20]
+
+	I2C1->DR = 0x94 & ~0x01; //43L22 adresini ve W/R = W modunu gönder
+200002f2:	4b2c      	ldr	r3, [pc, #176]	@ (200003a4 <I2C_example_read+0xd4>)
+200002f4:	2294      	movs	r2, #148	@ 0x94
+200002f6:	611a      	str	r2, [r3, #16]
+	while(!(I2C1->SR1 & (1<<I2C_SR1_ADDR_Pos))); //Adreslemeden sonra ACK gelene kadar bekle
+200002f8:	bf00      	nop
+200002fa:	4b2a      	ldr	r3, [pc, #168]	@ (200003a4 <I2C_example_read+0xd4>)
+200002fc:	695b      	ldr	r3, [r3, #20]
+200002fe:	f003 0302 	and.w	r3, r3, #2
+20000302:	2b00      	cmp	r3, #0
+20000304:	d0f9      	beq.n	200002fa <I2C_example_read+0x2a>
+	(void)I2C1->SR1; //SR1 ve SR 2 arka arkaya
+20000306:	4b27      	ldr	r3, [pc, #156]	@ (200003a4 <I2C_example_read+0xd4>)
+20000308:	695b      	ldr	r3, [r3, #20]
+	(void)I2C1->SR2; //okunur ADDR temizlemir
+2000030a:	4b26      	ldr	r3, [pc, #152]	@ (200003a4 <I2C_example_read+0xd4>)
+2000030c:	699b      	ldr	r3, [r3, #24]
+
+	I2C1->DR = 0x01; //43l22 nin ID odasını adresi
+2000030e:	4b25      	ldr	r3, [pc, #148]	@ (200003a4 <I2C_example_read+0xd4>)
+20000310:	2201      	movs	r2, #1
+20000312:	611a      	str	r2, [r3, #16]
+	while(!(I2C1->SR1 & (1 << I2C_SR1_TXE_Pos))); //Gönderilen veriden sonra
+20000314:	bf00      	nop
+20000316:	4b23      	ldr	r3, [pc, #140]	@ (200003a4 <I2C_example_read+0xd4>)
+20000318:	695b      	ldr	r3, [r3, #20]
+2000031a:	f003 0380 	and.w	r3, r3, #128	@ 0x80
+2000031e:	2b00      	cmp	r3, #0
+20000320:	d0f9      	beq.n	20000316 <I2C_example_read+0x46>
+													//9. bit ACK olana kadar bekler
+	while(!(I2C1->SR1 & (1 << I2C_SR1_BTF_Pos)));
+20000322:	bf00      	nop
+20000324:	4b1f      	ldr	r3, [pc, #124]	@ (200003a4 <I2C_example_read+0xd4>)
+20000326:	695b      	ldr	r3, [r3, #20]
+20000328:	f003 0304 	and.w	r3, r3, #4
+2000032c:	2b00      	cmp	r3, #0
+2000032e:	d0f9      	beq.n	20000324 <I2C_example_read+0x54>
+	I2C1->CR1 |= I2C_CR1_START; //Restart yap iletişimin yönü değişecek
+20000330:	4b1c      	ldr	r3, [pc, #112]	@ (200003a4 <I2C_example_read+0xd4>)
+20000332:	681b      	ldr	r3, [r3, #0]
+20000334:	4a1b      	ldr	r2, [pc, #108]	@ (200003a4 <I2C_example_read+0xd4>)
+20000336:	f443 7380 	orr.w	r3, r3, #256	@ 0x100
+2000033a:	6013      	str	r3, [r2, #0]
+	while(!(I2C1->SR1 & (1 << I2C_SR1_SB_Pos))); //Start koşulu oluşana kadar
+2000033c:	bf00      	nop
+2000033e:	4b19      	ldr	r3, [pc, #100]	@ (200003a4 <I2C_example_read+0xd4>)
+20000340:	695b      	ldr	r3, [r3, #20]
+20000342:	f003 0301 	and.w	r3, r3, #1
+20000346:	2b00      	cmp	r3, #0
+20000348:	d0f9      	beq.n	2000033e <I2C_example_read+0x6e>
+	(void)I2C1->SR1; //SB bitini temizle
+2000034a:	4b16      	ldr	r3, [pc, #88]	@ (200003a4 <I2C_example_read+0xd4>)
+2000034c:	695b      	ldr	r3, [r3, #20]
+
+	I2C1->DR = 0x94 | 0x01; //Slave i okuma moduna al
+2000034e:	4b15      	ldr	r3, [pc, #84]	@ (200003a4 <I2C_example_read+0xd4>)
+20000350:	2295      	movs	r2, #149	@ 0x95
+20000352:	611a      	str	r2, [r3, #16]
+	while(!(I2C1->SR1 & (1 << I2C_SR1_ADDR_Pos))); //Adreslemeden sonra ACK gelene kadar bekle
+20000354:	bf00      	nop
+20000356:	4b13      	ldr	r3, [pc, #76]	@ (200003a4 <I2C_example_read+0xd4>)
+20000358:	695b      	ldr	r3, [r3, #20]
+2000035a:	f003 0302 	and.w	r3, r3, #2
+2000035e:	2b00      	cmp	r3, #0
+20000360:	d0f9      	beq.n	20000356 <I2C_example_read+0x86>
+	I2C1->CR1 &= ~I2C_CR1_ACK; //ACK kapat
+20000362:	4b10      	ldr	r3, [pc, #64]	@ (200003a4 <I2C_example_read+0xd4>)
+20000364:	681b      	ldr	r3, [r3, #0]
+20000366:	4a0f      	ldr	r2, [pc, #60]	@ (200003a4 <I2C_example_read+0xd4>)
+20000368:	f423 6380 	bic.w	r3, r3, #1024	@ 0x400
+2000036c:	6013      	str	r3, [r2, #0]
+	(void)I2C1->SR1; //SR1 ve SR 2 arka arkaya
+2000036e:	4b0d      	ldr	r3, [pc, #52]	@ (200003a4 <I2C_example_read+0xd4>)
+20000370:	695b      	ldr	r3, [r3, #20]
+	(void)I2C1->SR2; //okunur ADDR temizlemir
+20000372:	4b0c      	ldr	r3, [pc, #48]	@ (200003a4 <I2C_example_read+0xd4>)
+20000374:	699b      	ldr	r3, [r3, #24]
+
+
+	I2C1->CR1 |= I2C_CR1_STOP;//Stop koşulu oluştur
+20000376:	4b0b      	ldr	r3, [pc, #44]	@ (200003a4 <I2C_example_read+0xd4>)
+20000378:	681b      	ldr	r3, [r3, #0]
+2000037a:	4a0a      	ldr	r2, [pc, #40]	@ (200003a4 <I2C_example_read+0xd4>)
+2000037c:	f443 7300 	orr.w	r3, r3, #512	@ 0x200
+20000380:	6013      	str	r3, [r2, #0]
+
+	while(!(I2C1->SR1 & (1<<I2C_SR1_RXNE_Pos))); //DR registeri dolana kadar bekle
+20000382:	bf00      	nop
+20000384:	4b07      	ldr	r3, [pc, #28]	@ (200003a4 <I2C_example_read+0xd4>)
+20000386:	695b      	ldr	r3, [r3, #20]
+20000388:	f003 0340 	and.w	r3, r3, #64	@ 0x40
+2000038c:	2b00      	cmp	r3, #0
+2000038e:	d0f9      	beq.n	20000384 <I2C_example_read+0xb4>
+	alinan_veri = I2C1->DR;
+20000390:	4b04      	ldr	r3, [pc, #16]	@ (200003a4 <I2C_example_read+0xd4>)
+20000392:	691b      	ldr	r3, [r3, #16]
+20000394:	b2da      	uxtb	r2, r3
+20000396:	4b04      	ldr	r3, [pc, #16]	@ (200003a8 <I2C_example_read+0xd8>)
+20000398:	701a      	strb	r2, [r3, #0]
+
+}
+2000039a:	bf00      	nop
+2000039c:	46bd      	mov	sp, r7
+2000039e:	f85d 7b04 	ldr.w	r7, [sp], #4
+200003a2:	4770      	bx	lr
+200003a4:	40005400 	.word	0x40005400
+200003a8:	200004a8 	.word	0x200004a8
+
+200003ac <SystemInit>:
+  *         configuration.
+  * @param  None
+  * @retval None
+  */
+void SystemInit(void)
+{
+200003ac:	b480      	push	{r7}
+200003ae:	af00      	add	r7, sp, #0
+  /* FPU settings ------------------------------------------------------------*/
+  #if (__FPU_PRESENT == 1) && (__FPU_USED == 1)
+    SCB->CPACR |= ((3UL << 10*2)|(3UL << 11*2));  /* set CP10 and CP11 Full Access */
+200003b0:	4b06      	ldr	r3, [pc, #24]	@ (200003cc <SystemInit+0x20>)
+200003b2:	f8d3 3088 	ldr.w	r3, [r3, #136]	@ 0x88
+200003b6:	4a05      	ldr	r2, [pc, #20]	@ (200003cc <SystemInit+0x20>)
+200003b8:	f443 0370 	orr.w	r3, r3, #15728640	@ 0xf00000
+200003bc:	f8c2 3088 	str.w	r3, [r2, #136]	@ 0x88
+
+  /* Configure the Vector Table location -------------------------------------*/
+#if defined(USER_VECT_TAB_ADDRESS)
+  SCB->VTOR = VECT_TAB_BASE_ADDRESS | VECT_TAB_OFFSET; /* Vector Table Relocation in Internal SRAM */
+#endif /* USER_VECT_TAB_ADDRESS */
+}
+200003c0:	bf00      	nop
+200003c2:	46bd      	mov	sp, r7
+200003c4:	f85d 7b04 	ldr.w	r7, [sp], #4
+200003c8:	4770      	bx	lr
+200003ca:	bf00      	nop
+200003cc:	e000ed00 	.word	0xe000ed00
+
+200003d0 <Reset_Handler>:
+
+  .section .text.Reset_Handler
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+  ldr   r0, =_estack
+200003d0:	480d      	ldr	r0, [pc, #52]	@ (20000408 <LoopForever+0x2>)
+  mov   sp, r0          /* set stack pointer */
+200003d2:	4685      	mov	sp, r0
+/* Call the clock system initialization function.*/
+  bl  SystemInit
+200003d4:	f7ff ffea 	bl	200003ac <SystemInit>
+
+/* Copy the data segment initializers from flash to SRAM */
+  ldr r0, =_sdata
+200003d8:	480c      	ldr	r0, [pc, #48]	@ (2000040c <LoopForever+0x6>)
+  ldr r1, =_edata
+200003da:	490d      	ldr	r1, [pc, #52]	@ (20000410 <LoopForever+0xa>)
+  ldr r2, =_sidata
+200003dc:	4a0d      	ldr	r2, [pc, #52]	@ (20000414 <LoopForever+0xe>)
+  movs r3, #0
+200003de:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+200003e0:	e002      	b.n	200003e8 <LoopCopyDataInit>
+
+200003e2 <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+200003e2:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+200003e4:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+200003e6:	3304      	adds	r3, #4
+
+200003e8 <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+200003e8:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+200003ea:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+200003ec:	d3f9      	bcc.n	200003e2 <CopyDataInit>
+
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+200003ee:	4a0a      	ldr	r2, [pc, #40]	@ (20000418 <LoopForever+0x12>)
+  ldr r4, =_ebss
+200003f0:	4c0a      	ldr	r4, [pc, #40]	@ (2000041c <LoopForever+0x16>)
+  movs r3, #0
+200003f2:	2300      	movs	r3, #0
+  b LoopFillZerobss
+200003f4:	e001      	b.n	200003fa <LoopFillZerobss>
+
+200003f6 <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+200003f6:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+200003f8:	3204      	adds	r2, #4
+
+200003fa <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+200003fa:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+200003fc:	d3fb      	bcc.n	200003f6 <FillZerobss>
+
+
+/* Call static constructors */
+  bl __libc_init_array
+200003fe:	f000 f811 	bl	20000424 <__libc_init_array>
+/* Call the application's entry point.*/
+
+  bl main
+20000402:	f7ff fee1 	bl	200001c8 <main>
+
+20000406 <LoopForever>:
+
+LoopForever:
+  b LoopForever
+20000406:	e7fe      	b.n	20000406 <LoopForever>
+  ldr   r0, =_estack
+20000408:	20020000 	.word	0x20020000
+  ldr r0, =_sdata
+2000040c:	2000048c 	.word	0x2000048c
+  ldr r1, =_edata
+20000410:	2000048c 	.word	0x2000048c
+  ldr r2, =_sidata
+20000414:	2000048c 	.word	0x2000048c
+  ldr r2, =_sbss
+20000418:	2000048c 	.word	0x2000048c
+  ldr r4, =_ebss
+2000041c:	200004ac 	.word	0x200004ac
+
+20000420 <ADC_IRQHandler>:
+ * @retval : None
+*/
+  .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+20000420:	e7fe      	b.n	20000420 <ADC_IRQHandler>
+	...
+
+20000424 <__libc_init_array>:
+20000424:	b570      	push	{r4, r5, r6, lr}
+20000426:	4b0d      	ldr	r3, [pc, #52]	@ (2000045c <__libc_init_array+0x38>)
+20000428:	4d0d      	ldr	r5, [pc, #52]	@ (20000460 <__libc_init_array+0x3c>)
+2000042a:	1b5b      	subs	r3, r3, r5
+2000042c:	109c      	asrs	r4, r3, #2
+2000042e:	2600      	movs	r6, #0
+20000430:	42a6      	cmp	r6, r4
+20000432:	d109      	bne.n	20000448 <__libc_init_array+0x24>
+20000434:	f000 f81a 	bl	2000046c <_init>
+20000438:	4d0a      	ldr	r5, [pc, #40]	@ (20000464 <__libc_init_array+0x40>)
+2000043a:	4b0b      	ldr	r3, [pc, #44]	@ (20000468 <__libc_init_array+0x44>)
+2000043c:	1b5b      	subs	r3, r3, r5
+2000043e:	109c      	asrs	r4, r3, #2
+20000440:	2600      	movs	r6, #0
+20000442:	42a6      	cmp	r6, r4
+20000444:	d105      	bne.n	20000452 <__libc_init_array+0x2e>
+20000446:	bd70      	pop	{r4, r5, r6, pc}
+20000448:	f855 3b04 	ldr.w	r3, [r5], #4
+2000044c:	4798      	blx	r3
+2000044e:	3601      	adds	r6, #1
+20000450:	e7ee      	b.n	20000430 <__libc_init_array+0xc>
+20000452:	f855 3b04 	ldr.w	r3, [r5], #4
+20000456:	4798      	blx	r3
+20000458:	3601      	adds	r6, #1
+2000045a:	e7f2      	b.n	20000442 <__libc_init_array+0x1e>
+2000045c:	20000484 	.word	0x20000484
+20000460:	20000484 	.word	0x20000484
+20000464:	20000484 	.word	0x20000484
+20000468:	20000488 	.word	0x20000488
+
+2000046c <_init>:
+2000046c:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+2000046e:	bf00      	nop
+20000470:	bcf8      	pop	{r3, r4, r5, r6, r7}
+20000472:	bc08      	pop	{r3}
+20000474:	469e      	mov	lr, r3
+20000476:	4770      	bx	lr
+
+20000478 <_fini>:
+20000478:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+2000047a:	bf00      	nop
+2000047c:	bcf8      	pop	{r3, r4, r5, r6, r7}
+2000047e:	bc08      	pop	{r3}
+20000480:	469e      	mov	lr, r3
+20000482:	4770      	bx	lr

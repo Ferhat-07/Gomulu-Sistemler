@@ -1,0 +1,624 @@
+
+basic_DMA_DAC_TIM.elf:     file format elf32-littlearm
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .isr_vector   00000188  20000000  20000000  00001000  2**0
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  1 .text         000003a4  20000188  20000188  00001188  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .rodata       00000050  2000052c  2000052c  0000152c  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  3 .ARM.extab    00000000  2000057c  2000057c  00001584  2**0
+                  CONTENTS, READONLY
+  4 .ARM          00000000  2000057c  2000057c  00001584  2**0
+                  CONTENTS, READONLY
+  5 .preinit_array 00000000  2000057c  20000584  00001584  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  6 .init_array   00000004  2000057c  2000057c  0000157c  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  7 .fini_array   00000004  20000580  20000580  00001580  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  8 .data         00000000  20000584  20000584  00001584  2**0
+                  CONTENTS, ALLOC, LOAD, DATA
+  9 .ccmram       00000000  10000000  10000000  00001584  2**0
+                  CONTENTS
+ 10 .bss          00000020  20000584  20000584  00001584  2**2
+                  ALLOC
+ 11 ._user_heap_stack 00000604  200005a4  200005a4  00001584  2**0
+                  ALLOC
+ 12 .ARM.attributes 00000030  00000000  00000000  00001584  2**0
+                  CONTENTS, READONLY
+ 13 .debug_info   00001115  00000000  00000000  000015b4  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 14 .debug_abbrev 00000285  00000000  00000000  000026c9  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 15 .debug_aranges 00000090  00000000  00000000  00002950  2**3
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 16 .debug_rnglists 00000061  00000000  00000000  000029e0  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 17 .debug_macro  000182a8  00000000  00000000  00002a41  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 18 .debug_line   00000d13  00000000  00000000  0001ace9  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 19 .debug_str    00088c15  00000000  00000000  0001b9fc  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 20 .comment      00000043  00000000  00000000  000a4611  2**0
+                  CONTENTS, READONLY
+ 21 .debug_frame  00000118  00000000  00000000  000a4654  2**2
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+ 22 .debug_line_str 00000068  00000000  00000000  000a476c  2**0
+                  CONTENTS, READONLY, DEBUGGING, OCTETS
+
+Disassembly of section .text:
+
+20000188 <__do_global_dtors_aux>:
+20000188:	b510      	push	{r4, lr}
+2000018a:	4c05      	ldr	r4, [pc, #20]	@ (200001a0 <__do_global_dtors_aux+0x18>)
+2000018c:	7823      	ldrb	r3, [r4, #0]
+2000018e:	b933      	cbnz	r3, 2000019e <__do_global_dtors_aux+0x16>
+20000190:	4b04      	ldr	r3, [pc, #16]	@ (200001a4 <__do_global_dtors_aux+0x1c>)
+20000192:	b113      	cbz	r3, 2000019a <__do_global_dtors_aux+0x12>
+20000194:	4804      	ldr	r0, [pc, #16]	@ (200001a8 <__do_global_dtors_aux+0x20>)
+20000196:	f3af 8000 	nop.w
+2000019a:	2301      	movs	r3, #1
+2000019c:	7023      	strb	r3, [r4, #0]
+2000019e:	bd10      	pop	{r4, pc}
+200001a0:	20000584 	.word	0x20000584
+200001a4:	00000000 	.word	0x00000000
+200001a8:	20000514 	.word	0x20000514
+
+200001ac <frame_dummy>:
+200001ac:	b508      	push	{r3, lr}
+200001ae:	4b03      	ldr	r3, [pc, #12]	@ (200001bc <frame_dummy+0x10>)
+200001b0:	b11b      	cbz	r3, 200001ba <frame_dummy+0xe>
+200001b2:	4903      	ldr	r1, [pc, #12]	@ (200001c0 <frame_dummy+0x14>)
+200001b4:	4803      	ldr	r0, [pc, #12]	@ (200001c4 <frame_dummy+0x18>)
+200001b6:	f3af 8000 	nop.w
+200001ba:	bd08      	pop	{r3, pc}
+200001bc:	00000000 	.word	0x00000000
+200001c0:	20000588 	.word	0x20000588
+200001c4:	20000514 	.word	0x20000514
+
+200001c8 <main>:
+const uint16_t ucgen[9] = {0, 1023, 2047, 3071, 4095, 3071, 2047, 1024, 0};
+const uint16_t ac_ucgen[9] = {2047, 2559, 3071, 2559, 2047, 1535, 1023, 1535,2047};
+const uint16_t sinus[9] = {2047, 3494, 4095, 3494, 2047, 600, 0, 600, 2047};
+uint8_t sayac = 0;
+int main(void)
+{
+200001c8:	b580      	push	{r7, lr}
+200001ca:	af00      	add	r7, sp, #0
+	SCB->VTOR = 0x20000000;
+200001cc:	4b1a      	ldr	r3, [pc, #104]	@ (20000238 <main+0x70>)
+200001ce:	f04f 5200 	mov.w	r2, #536870912	@ 0x20000000
+200001d2:	609a      	str	r2, [r3, #8]
+	RCC->CR |= RCC_CR_HSION; // 16MHz dahili osilatörü aç
+200001d4:	4b19      	ldr	r3, [pc, #100]	@ (2000023c <main+0x74>)
+200001d6:	681b      	ldr	r3, [r3, #0]
+200001d8:	4a18      	ldr	r2, [pc, #96]	@ (2000023c <main+0x74>)
+200001da:	f043 0301 	orr.w	r3, r3, #1
+200001de:	6013      	str	r3, [r2, #0]
+	while(!(RCC->CR & RCC_CR_HSIRDY)); //DAhili osilatör hazır olana kadar bekle
+200001e0:	bf00      	nop
+200001e2:	4b16      	ldr	r3, [pc, #88]	@ (2000023c <main+0x74>)
+200001e4:	681b      	ldr	r3, [r3, #0]
+200001e6:	f003 0302 	and.w	r3, r3, #2
+200001ea:	2b00      	cmp	r3, #0
+200001ec:	d0f9      	beq.n	200001e2 <main+0x1a>
+	RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN | RCC_AHB1ENR_GPIODEN; //GPIOA ve D saat sinyalini aç
+200001ee:	4b13      	ldr	r3, [pc, #76]	@ (2000023c <main+0x74>)
+200001f0:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+200001f2:	4a12      	ldr	r2, [pc, #72]	@ (2000023c <main+0x74>)
+200001f4:	f043 0309 	orr.w	r3, r3, #9
+200001f8:	6313      	str	r3, [r2, #48]	@ 0x30
+	GPIOD->MODER |= (1<<(2*12)) | (1<<(2*13)) | (1<<(2*14)) | (1<<(2*15)); //PD12 13
+200001fa:	4b11      	ldr	r3, [pc, #68]	@ (20000240 <main+0x78>)
+200001fc:	681b      	ldr	r3, [r3, #0]
+200001fe:	4a10      	ldr	r2, [pc, #64]	@ (20000240 <main+0x78>)
+20000200:	f043 43aa 	orr.w	r3, r3, #1426063360	@ 0x55000000
+20000204:	6013      	str	r3, [r2, #0]
+																		  //14 15 çıkış olacak
+	GPIOA->MODER &= ~(3<<(0*2)); //PA0 giriş olarak ayarla
+20000206:	4b0f      	ldr	r3, [pc, #60]	@ (20000244 <main+0x7c>)
+20000208:	681b      	ldr	r3, [r3, #0]
+2000020a:	4a0e      	ldr	r2, [pc, #56]	@ (20000244 <main+0x7c>)
+2000020c:	f023 0303 	bic.w	r3, r3, #3
+20000210:	6013      	str	r3, [r2, #0]
+	GPIOA->PUPDR |= (2<<(0*2)); //PA0 Pull-Down
+20000212:	4b0c      	ldr	r3, [pc, #48]	@ (20000244 <main+0x7c>)
+20000214:	68db      	ldr	r3, [r3, #12]
+20000216:	4a0b      	ldr	r2, [pc, #44]	@ (20000244 <main+0x7c>)
+20000218:	f043 0302 	orr.w	r3, r3, #2
+2000021c:	60d3      	str	r3, [r2, #12]
+
+	DMA_init();
+2000021e:	f000 f841 	bl	200002a4 <DMA_init>
+	DAC_init();
+20000222:	f000 f813 	bl	2000024c <DAC_init>
+	TIM4_init();
+20000226:	f000 f87f 	bl	20000328 <TIM4_init>
+	NVIC->ISER[0] = (1<<DMA1_Stream5_IRQn); //DMA1_S5 kesmelerini CPUya bağla
+2000022a:	4b07      	ldr	r3, [pc, #28]	@ (20000248 <main+0x80>)
+2000022c:	f44f 3280 	mov.w	r2, #65536	@ 0x10000
+20000230:	601a      	str	r2, [r3, #0]
+	while(1){
+20000232:	bf00      	nop
+20000234:	e7fd      	b.n	20000232 <main+0x6a>
+20000236:	bf00      	nop
+20000238:	e000ed00 	.word	0xe000ed00
+2000023c:	40023800 	.word	0x40023800
+20000240:	40020c00 	.word	0x40020c00
+20000244:	40020000 	.word	0x40020000
+20000248:	e000e100 	.word	0xe000e100
+
+2000024c <DAC_init>:
+
+	}
+}
+
+void DAC_init(void){
+2000024c:	b480      	push	{r7}
+2000024e:	af00      	add	r7, sp, #0
+	GPIOA->MODER |= (3<<(4*2)) | (3<<(5*2)); //DAC çıkışlarını analog moda al
+20000250:	4b11      	ldr	r3, [pc, #68]	@ (20000298 <DAC_init+0x4c>)
+20000252:	681b      	ldr	r3, [r3, #0]
+20000254:	4a10      	ldr	r2, [pc, #64]	@ (20000298 <DAC_init+0x4c>)
+20000256:	f443 6370 	orr.w	r3, r3, #3840	@ 0xf00
+2000025a:	6013      	str	r3, [r2, #0]
+	RCC->APB1ENR |= RCC_APB1ENR_DACEN; //DAC ssat sinyalini aç
+2000025c:	4b0f      	ldr	r3, [pc, #60]	@ (2000029c <DAC_init+0x50>)
+2000025e:	6c1b      	ldr	r3, [r3, #64]	@ 0x40
+20000260:	4a0e      	ldr	r2, [pc, #56]	@ (2000029c <DAC_init+0x50>)
+20000262:	f043 5300 	orr.w	r3, r3, #536870912	@ 0x20000000
+20000266:	6413      	str	r3, [r2, #64]	@ 0x40
+	DAC1->CR |= DAC_CR_TSEL1_0 | DAC_CR_TSEL1_2 | DAC_CR_TEN1; //TIM4_TRGO seç tetiklemeyi aç
+20000268:	4b0d      	ldr	r3, [pc, #52]	@ (200002a0 <DAC_init+0x54>)
+2000026a:	681b      	ldr	r3, [r3, #0]
+2000026c:	4a0c      	ldr	r2, [pc, #48]	@ (200002a0 <DAC_init+0x54>)
+2000026e:	f043 032c 	orr.w	r3, r3, #44	@ 0x2c
+20000272:	6013      	str	r3, [r2, #0]
+	DAC1->CR |= DAC_CR_DMAEN1; //DMA aktif edildi
+20000274:	4b0a      	ldr	r3, [pc, #40]	@ (200002a0 <DAC_init+0x54>)
+20000276:	681b      	ldr	r3, [r3, #0]
+20000278:	4a09      	ldr	r2, [pc, #36]	@ (200002a0 <DAC_init+0x54>)
+2000027a:	f443 5380 	orr.w	r3, r3, #4096	@ 0x1000
+2000027e:	6013      	str	r3, [r2, #0]
+	//DAC1->DHR12R1 = 1000; //çıkış registerine 1000 gir
+	DAC1->CR |= DAC_CR_EN1; //DAC'ı aç
+20000280:	4b07      	ldr	r3, [pc, #28]	@ (200002a0 <DAC_init+0x54>)
+20000282:	681b      	ldr	r3, [r3, #0]
+20000284:	4a06      	ldr	r2, [pc, #24]	@ (200002a0 <DAC_init+0x54>)
+20000286:	f043 0301 	orr.w	r3, r3, #1
+2000028a:	6013      	str	r3, [r2, #0]
+}
+2000028c:	bf00      	nop
+2000028e:	46bd      	mov	sp, r7
+20000290:	f85d 7b04 	ldr.w	r7, [sp], #4
+20000294:	4770      	bx	lr
+20000296:	bf00      	nop
+20000298:	40020000 	.word	0x40020000
+2000029c:	40023800 	.word	0x40023800
+200002a0:	40007400 	.word	0x40007400
+
+200002a4 <DMA_init>:
+void DMA_init(void){
+200002a4:	b480      	push	{r7}
+200002a6:	af00      	add	r7, sp, #0
+	RCC->AHB1ENR |= RCC_AHB1ENR_DMA1EN; //DMA1 in 1. kamalını aç
+200002a8:	4b1b      	ldr	r3, [pc, #108]	@ (20000318 <DMA_init+0x74>)
+200002aa:	6b1b      	ldr	r3, [r3, #48]	@ 0x30
+200002ac:	4a1a      	ldr	r2, [pc, #104]	@ (20000318 <DMA_init+0x74>)
+200002ae:	f443 1300 	orr.w	r3, r3, #2097152	@ 0x200000
+200002b2:	6313      	str	r3, [r2, #48]	@ 0x30
+	DMA1_Stream5->CR |= (7<<DMA_SxCR_CHSEL_Pos);  //7. kanal seçildi
+200002b4:	4b19      	ldr	r3, [pc, #100]	@ (2000031c <DMA_init+0x78>)
+200002b6:	681b      	ldr	r3, [r3, #0]
+200002b8:	4a18      	ldr	r2, [pc, #96]	@ (2000031c <DMA_init+0x78>)
+200002ba:	f043 6360 	orr.w	r3, r3, #234881024	@ 0xe000000
+200002be:	6013      	str	r3, [r2, #0]
+	DMA1_Stream5->CR |= DMA_SxCR_PSIZE_0 |DMA_SxCR_MSIZE_0; //Çevre birimi ve hafıza büyüklüğü 16bit
+200002c0:	4b16      	ldr	r3, [pc, #88]	@ (2000031c <DMA_init+0x78>)
+200002c2:	681b      	ldr	r3, [r3, #0]
+200002c4:	4a15      	ldr	r2, [pc, #84]	@ (2000031c <DMA_init+0x78>)
+200002c6:	f443 5320 	orr.w	r3, r3, #10240	@ 0x2800
+200002ca:	6013      	str	r3, [r2, #0]
+	DMA1_Stream5->CR |= DMA_SxCR_MINC; //Memory adresi her DMA istekte 1 arttırılır
+200002cc:	4b13      	ldr	r3, [pc, #76]	@ (2000031c <DMA_init+0x78>)
+200002ce:	681b      	ldr	r3, [r3, #0]
+200002d0:	4a12      	ldr	r2, [pc, #72]	@ (2000031c <DMA_init+0x78>)
+200002d2:	f443 6380 	orr.w	r3, r3, #1024	@ 0x400
+200002d6:	6013      	str	r3, [r2, #0]
+	//DMA1_Stream5->CR |= DMA_SxCR_CIRC; //Dairesel DMA
+	DMA1_Stream5->CR |= DMA_SxCR_TCIE; //NDTR = 0 olduğundda kesme üretir
+200002d8:	4b10      	ldr	r3, [pc, #64]	@ (2000031c <DMA_init+0x78>)
+200002da:	681b      	ldr	r3, [r3, #0]
+200002dc:	4a0f      	ldr	r2, [pc, #60]	@ (2000031c <DMA_init+0x78>)
+200002de:	f043 0310 	orr.w	r3, r3, #16
+200002e2:	6013      	str	r3, [r2, #0]
+	DMA1_Stream5->CR |= DMA_SxCR_DIR_0;//Hafızadan çevre birimine ver aktarımı
+200002e4:	4b0d      	ldr	r3, [pc, #52]	@ (2000031c <DMA_init+0x78>)
+200002e6:	681b      	ldr	r3, [r3, #0]
+200002e8:	4a0c      	ldr	r2, [pc, #48]	@ (2000031c <DMA_init+0x78>)
+200002ea:	f043 0340 	orr.w	r3, r3, #64	@ 0x40
+200002ee:	6013      	str	r3, [r2, #0]
+	DMA1_Stream5->NDTR = 10; //1 veri atılacak
+200002f0:	4b0a      	ldr	r3, [pc, #40]	@ (2000031c <DMA_init+0x78>)
+200002f2:	220a      	movs	r2, #10
+200002f4:	605a      	str	r2, [r3, #4]
+	DMA1_Stream5->M0AR = (uint32_t)testere_disi; //Verinin alınacağı hafıza adresini bildir
+200002f6:	4b09      	ldr	r3, [pc, #36]	@ (2000031c <DMA_init+0x78>)
+200002f8:	4a09      	ldr	r2, [pc, #36]	@ (20000320 <DMA_init+0x7c>)
+200002fa:	60da      	str	r2, [r3, #12]
+	DMA1_Stream5->PAR = (uint32_t)&DAC1->DHR12R1; //Verinin aktarılacığı donanımın adresi
+200002fc:	4b07      	ldr	r3, [pc, #28]	@ (2000031c <DMA_init+0x78>)
+200002fe:	4a09      	ldr	r2, [pc, #36]	@ (20000324 <DMA_init+0x80>)
+20000300:	609a      	str	r2, [r3, #8]
+	DMA1_Stream5->CR |= DMA_SxCR_EN; //DMA yı aktif et
+20000302:	4b06      	ldr	r3, [pc, #24]	@ (2000031c <DMA_init+0x78>)
+20000304:	681b      	ldr	r3, [r3, #0]
+20000306:	4a05      	ldr	r2, [pc, #20]	@ (2000031c <DMA_init+0x78>)
+20000308:	f043 0301 	orr.w	r3, r3, #1
+2000030c:	6013      	str	r3, [r2, #0]
+}
+2000030e:	bf00      	nop
+20000310:	46bd      	mov	sp, r7
+20000312:	f85d 7b04 	ldr.w	r7, [sp], #4
+20000316:	4770      	bx	lr
+20000318:	40023800 	.word	0x40023800
+2000031c:	40026088 	.word	0x40026088
+20000320:	2000052c 	.word	0x2000052c
+20000324:	40007408 	.word	0x40007408
+
+20000328 <TIM4_init>:
+void TIM4_init(void){
+20000328:	b480      	push	{r7}
+2000032a:	af00      	add	r7, sp, #0
+	RCC->APB1ENR |= RCC_APB1ENR_TIM4EN; //TIM4 ün saat sinyalini aç
+2000032c:	4b10      	ldr	r3, [pc, #64]	@ (20000370 <TIM4_init+0x48>)
+2000032e:	6c1b      	ldr	r3, [r3, #64]	@ 0x40
+20000330:	4a0f      	ldr	r2, [pc, #60]	@ (20000370 <TIM4_init+0x48>)
+20000332:	f043 0304 	orr.w	r3, r3, #4
+20000336:	6413      	str	r3, [r2, #64]	@ 0x40
+	TIM4->CR1 &= ~TIM_CR1_DIR; //Yukarı sayım
+20000338:	4b0e      	ldr	r3, [pc, #56]	@ (20000374 <TIM4_init+0x4c>)
+2000033a:	681b      	ldr	r3, [r3, #0]
+2000033c:	4a0d      	ldr	r2, [pc, #52]	@ (20000374 <TIM4_init+0x4c>)
+2000033e:	f023 0310 	bic.w	r3, r3, #16
+20000342:	6013      	str	r3, [r2, #0]
+	TIM4->CR2 |= TIM_CR2_MMS_1; //Her Update event olayında trigger out(TRGO) aktif eder.
+20000344:	4b0b      	ldr	r3, [pc, #44]	@ (20000374 <TIM4_init+0x4c>)
+20000346:	685b      	ldr	r3, [r3, #4]
+20000348:	4a0a      	ldr	r2, [pc, #40]	@ (20000374 <TIM4_init+0x4c>)
+2000034a:	f043 0320 	orr.w	r3, r3, #32
+2000034e:	6053      	str	r3, [r2, #4]
+	TIM4->PSC = 31; //PSC=31+1 =32 16MHz/32 500KHz
+20000350:	4b08      	ldr	r3, [pc, #32]	@ (20000374 <TIM4_init+0x4c>)
+20000352:	221f      	movs	r2, #31
+20000354:	629a      	str	r2, [r3, #40]	@ 0x28
+	TIM4->ARR = 50000; // 1/1500KHz 2uS 100000uS/2uS ARR=50000
+20000356:	4b07      	ldr	r3, [pc, #28]	@ (20000374 <TIM4_init+0x4c>)
+20000358:	f24c 3250 	movw	r2, #50000	@ 0xc350
+2000035c:	62da      	str	r2, [r3, #44]	@ 0x2c
+	TIM4->CR1 = TIM_CR1_CEN; //Sayıcı aktif edildi
+2000035e:	4b05      	ldr	r3, [pc, #20]	@ (20000374 <TIM4_init+0x4c>)
+20000360:	2201      	movs	r2, #1
+20000362:	601a      	str	r2, [r3, #0]
+}
+20000364:	bf00      	nop
+20000366:	46bd      	mov	sp, r7
+20000368:	f85d 7b04 	ldr.w	r7, [sp], #4
+2000036c:	4770      	bx	lr
+2000036e:	bf00      	nop
+20000370:	40023800 	.word	0x40023800
+20000374:	40000800 	.word	0x40000800
+
+20000378 <DMA1_Stream5_IRQHandler>:
+void DMA1_Stream5_IRQHandler(void){
+20000378:	b480      	push	{r7}
+2000037a:	af00      	add	r7, sp, #0
+	if((DMA1->HISR & DMA_HISR_TCIF5) == (1<<DMA_HISR_TCIF5_Pos)){ //TCIF kesmesi durumunda
+2000037c:	4b2e      	ldr	r3, [pc, #184]	@ (20000438 <DMA1_Stream5_IRQHandler+0xc0>)
+2000037e:	685b      	ldr	r3, [r3, #4]
+20000380:	f403 6300 	and.w	r3, r3, #2048	@ 0x800
+20000384:	f5b3 6f00 	cmp.w	r3, #2048	@ 0x800
+20000388:	d150      	bne.n	2000042c <DMA1_Stream5_IRQHandler+0xb4>
+		DMA1_Stream5->CR &= ~DMA_SxCR_EN; //DMA yı durdur
+2000038a:	4b2c      	ldr	r3, [pc, #176]	@ (2000043c <DMA1_Stream5_IRQHandler+0xc4>)
+2000038c:	681b      	ldr	r3, [r3, #0]
+2000038e:	4a2b      	ldr	r2, [pc, #172]	@ (2000043c <DMA1_Stream5_IRQHandler+0xc4>)
+20000390:	f023 0301 	bic.w	r3, r3, #1
+20000394:	6013      	str	r3, [r2, #0]
+		while(DMA1_Stream5->CR & DMA_SxCR_EN); //DMA kapanana kadar bekle
+20000396:	bf00      	nop
+20000398:	4b28      	ldr	r3, [pc, #160]	@ (2000043c <DMA1_Stream5_IRQHandler+0xc4>)
+2000039a:	681b      	ldr	r3, [r3, #0]
+2000039c:	f003 0301 	and.w	r3, r3, #1
+200003a0:	2b00      	cmp	r3, #0
+200003a2:	d1f9      	bne.n	20000398 <DMA1_Stream5_IRQHandler+0x20>
+		sayac++;
+200003a4:	4b26      	ldr	r3, [pc, #152]	@ (20000440 <DMA1_Stream5_IRQHandler+0xc8>)
+200003a6:	781b      	ldrb	r3, [r3, #0]
+200003a8:	3301      	adds	r3, #1
+200003aa:	b2da      	uxtb	r2, r3
+200003ac:	4b24      	ldr	r3, [pc, #144]	@ (20000440 <DMA1_Stream5_IRQHandler+0xc8>)
+200003ae:	701a      	strb	r2, [r3, #0]
+		if(sayac > 3)sayac = 0;
+200003b0:	4b23      	ldr	r3, [pc, #140]	@ (20000440 <DMA1_Stream5_IRQHandler+0xc8>)
+200003b2:	781b      	ldrb	r3, [r3, #0]
+200003b4:	2b03      	cmp	r3, #3
+200003b6:	d902      	bls.n	200003be <DMA1_Stream5_IRQHandler+0x46>
+200003b8:	4b21      	ldr	r3, [pc, #132]	@ (20000440 <DMA1_Stream5_IRQHandler+0xc8>)
+200003ba:	2200      	movs	r2, #0
+200003bc:	701a      	strb	r2, [r3, #0]
+		switch(sayac){
+200003be:	4b20      	ldr	r3, [pc, #128]	@ (20000440 <DMA1_Stream5_IRQHandler+0xc8>)
+200003c0:	781b      	ldrb	r3, [r3, #0]
+200003c2:	2b03      	cmp	r3, #3
+200003c4:	d826      	bhi.n	20000414 <DMA1_Stream5_IRQHandler+0x9c>
+200003c6:	a201      	add	r2, pc, #4	@ (adr r2, 200003cc <DMA1_Stream5_IRQHandler+0x54>)
+200003c8:	f852 f023 	ldr.w	pc, [r2, r3, lsl #2]
+200003cc:	200003dd 	.word	0x200003dd
+200003d0:	200003eb 	.word	0x200003eb
+200003d4:	200003f9 	.word	0x200003f9
+200003d8:	20000407 	.word	0x20000407
+			case 0:
+				DMA1_Stream5->M0AR = (uint32_t)testere_disi; //DAC ın verileri alacağı dizi
+200003dc:	4b17      	ldr	r3, [pc, #92]	@ (2000043c <DMA1_Stream5_IRQHandler+0xc4>)
+200003de:	4a19      	ldr	r2, [pc, #100]	@ (20000444 <DMA1_Stream5_IRQHandler+0xcc>)
+200003e0:	60da      	str	r2, [r3, #12]
+				DMA1_Stream5->NDTR = 10; //NDTR ye transfer edilecek veri sayısı belirtilir
+200003e2:	4b16      	ldr	r3, [pc, #88]	@ (2000043c <DMA1_Stream5_IRQHandler+0xc4>)
+200003e4:	220a      	movs	r2, #10
+200003e6:	605a      	str	r2, [r3, #4]
+			break;
+200003e8:	e014      	b.n	20000414 <DMA1_Stream5_IRQHandler+0x9c>
+
+			case 1:
+				DMA1_Stream5->M0AR = (uint32_t)ucgen; //DAC ın verileri alacağı dizi
+200003ea:	4b14      	ldr	r3, [pc, #80]	@ (2000043c <DMA1_Stream5_IRQHandler+0xc4>)
+200003ec:	4a16      	ldr	r2, [pc, #88]	@ (20000448 <DMA1_Stream5_IRQHandler+0xd0>)
+200003ee:	60da      	str	r2, [r3, #12]
+				DMA1_Stream5->NDTR = 9; //NDTR ye transfer edilecek veri sayısı belirtilir
+200003f0:	4b12      	ldr	r3, [pc, #72]	@ (2000043c <DMA1_Stream5_IRQHandler+0xc4>)
+200003f2:	2209      	movs	r2, #9
+200003f4:	605a      	str	r2, [r3, #4]
+			break;
+200003f6:	e00d      	b.n	20000414 <DMA1_Stream5_IRQHandler+0x9c>
+
+			case 2:
+				DMA1_Stream5->M0AR = (uint32_t)ac_ucgen; //DAC ın verileri alacağı dizi
+200003f8:	4b10      	ldr	r3, [pc, #64]	@ (2000043c <DMA1_Stream5_IRQHandler+0xc4>)
+200003fa:	4a14      	ldr	r2, [pc, #80]	@ (2000044c <DMA1_Stream5_IRQHandler+0xd4>)
+200003fc:	60da      	str	r2, [r3, #12]
+				DMA1_Stream5->NDTR = 9; //NDTR ye transfer edilecek veri sayısı belirtilir
+200003fe:	4b0f      	ldr	r3, [pc, #60]	@ (2000043c <DMA1_Stream5_IRQHandler+0xc4>)
+20000400:	2209      	movs	r2, #9
+20000402:	605a      	str	r2, [r3, #4]
+			break;
+20000404:	e006      	b.n	20000414 <DMA1_Stream5_IRQHandler+0x9c>
+
+			case 3:
+				DMA1_Stream5->M0AR = (uint32_t)sinus; //DAC ın verileri alacağı dizi
+20000406:	4b0d      	ldr	r3, [pc, #52]	@ (2000043c <DMA1_Stream5_IRQHandler+0xc4>)
+20000408:	4a11      	ldr	r2, [pc, #68]	@ (20000450 <DMA1_Stream5_IRQHandler+0xd8>)
+2000040a:	60da      	str	r2, [r3, #12]
+				DMA1_Stream5->NDTR = 9; //NDTR ye transfer edilecek veri sayısı belirtilir
+2000040c:	4b0b      	ldr	r3, [pc, #44]	@ (2000043c <DMA1_Stream5_IRQHandler+0xc4>)
+2000040e:	2209      	movs	r2, #9
+20000410:	605a      	str	r2, [r3, #4]
+			break;
+20000412:	bf00      	nop
+		}
+		DMA1->HIFCR |= DMA_HIFCR_CTCIF5; //İnterrupt flag temizle
+20000414:	4b08      	ldr	r3, [pc, #32]	@ (20000438 <DMA1_Stream5_IRQHandler+0xc0>)
+20000416:	68db      	ldr	r3, [r3, #12]
+20000418:	4a07      	ldr	r2, [pc, #28]	@ (20000438 <DMA1_Stream5_IRQHandler+0xc0>)
+2000041a:	f443 6300 	orr.w	r3, r3, #2048	@ 0x800
+2000041e:	60d3      	str	r3, [r2, #12]
+		DMA1_Stream5->CR |= DMA_SxCR_EN; //DMA yı aç
+20000420:	4b06      	ldr	r3, [pc, #24]	@ (2000043c <DMA1_Stream5_IRQHandler+0xc4>)
+20000422:	681b      	ldr	r3, [r3, #0]
+20000424:	4a05      	ldr	r2, [pc, #20]	@ (2000043c <DMA1_Stream5_IRQHandler+0xc4>)
+20000426:	f043 0301 	orr.w	r3, r3, #1
+2000042a:	6013      	str	r3, [r2, #0]
+	}
+}
+2000042c:	bf00      	nop
+2000042e:	46bd      	mov	sp, r7
+20000430:	f85d 7b04 	ldr.w	r7, [sp], #4
+20000434:	4770      	bx	lr
+20000436:	bf00      	nop
+20000438:	40026000 	.word	0x40026000
+2000043c:	40026088 	.word	0x40026088
+20000440:	200005a0 	.word	0x200005a0
+20000444:	2000052c 	.word	0x2000052c
+20000448:	20000540 	.word	0x20000540
+2000044c:	20000554 	.word	0x20000554
+20000450:	20000568 	.word	0x20000568
+
+20000454 <SystemInit>:
+  *         configuration.
+  * @param  None
+  * @retval None
+  */
+void SystemInit(void)
+{
+20000454:	b480      	push	{r7}
+20000456:	af00      	add	r7, sp, #0
+  /* FPU settings ------------------------------------------------------------*/
+  #if (__FPU_PRESENT == 1) && (__FPU_USED == 1)
+    SCB->CPACR |= ((3UL << 10*2)|(3UL << 11*2));  /* set CP10 and CP11 Full Access */
+20000458:	4b06      	ldr	r3, [pc, #24]	@ (20000474 <SystemInit+0x20>)
+2000045a:	f8d3 3088 	ldr.w	r3, [r3, #136]	@ 0x88
+2000045e:	4a05      	ldr	r2, [pc, #20]	@ (20000474 <SystemInit+0x20>)
+20000460:	f443 0370 	orr.w	r3, r3, #15728640	@ 0xf00000
+20000464:	f8c2 3088 	str.w	r3, [r2, #136]	@ 0x88
+
+  /* Configure the Vector Table location -------------------------------------*/
+#if defined(USER_VECT_TAB_ADDRESS)
+  SCB->VTOR = VECT_TAB_BASE_ADDRESS | VECT_TAB_OFFSET; /* Vector Table Relocation in Internal SRAM */
+#endif /* USER_VECT_TAB_ADDRESS */
+}
+20000468:	bf00      	nop
+2000046a:	46bd      	mov	sp, r7
+2000046c:	f85d 7b04 	ldr.w	r7, [sp], #4
+20000470:	4770      	bx	lr
+20000472:	bf00      	nop
+20000474:	e000ed00 	.word	0xe000ed00
+
+20000478 <Reset_Handler>:
+
+  .section .text.Reset_Handler
+  .weak Reset_Handler
+  .type Reset_Handler, %function
+Reset_Handler:
+  ldr   r0, =_estack
+20000478:	480d      	ldr	r0, [pc, #52]	@ (200004b0 <LoopForever+0x2>)
+  mov   sp, r0          /* set stack pointer */
+2000047a:	4685      	mov	sp, r0
+/* Call the clock system initialization function.*/
+  bl  SystemInit
+2000047c:	f7ff ffea 	bl	20000454 <SystemInit>
+
+/* Copy the data segment initializers from flash to SRAM */
+  ldr r0, =_sdata
+20000480:	480c      	ldr	r0, [pc, #48]	@ (200004b4 <LoopForever+0x6>)
+  ldr r1, =_edata
+20000482:	490d      	ldr	r1, [pc, #52]	@ (200004b8 <LoopForever+0xa>)
+  ldr r2, =_sidata
+20000484:	4a0d      	ldr	r2, [pc, #52]	@ (200004bc <LoopForever+0xe>)
+  movs r3, #0
+20000486:	2300      	movs	r3, #0
+  b LoopCopyDataInit
+20000488:	e002      	b.n	20000490 <LoopCopyDataInit>
+
+2000048a <CopyDataInit>:
+
+CopyDataInit:
+  ldr r4, [r2, r3]
+2000048a:	58d4      	ldr	r4, [r2, r3]
+  str r4, [r0, r3]
+2000048c:	50c4      	str	r4, [r0, r3]
+  adds r3, r3, #4
+2000048e:	3304      	adds	r3, #4
+
+20000490 <LoopCopyDataInit>:
+
+LoopCopyDataInit:
+  adds r4, r0, r3
+20000490:	18c4      	adds	r4, r0, r3
+  cmp r4, r1
+20000492:	428c      	cmp	r4, r1
+  bcc CopyDataInit
+20000494:	d3f9      	bcc.n	2000048a <CopyDataInit>
+
+/* Zero fill the bss segment. */
+  ldr r2, =_sbss
+20000496:	4a0a      	ldr	r2, [pc, #40]	@ (200004c0 <LoopForever+0x12>)
+  ldr r4, =_ebss
+20000498:	4c0a      	ldr	r4, [pc, #40]	@ (200004c4 <LoopForever+0x16>)
+  movs r3, #0
+2000049a:	2300      	movs	r3, #0
+  b LoopFillZerobss
+2000049c:	e001      	b.n	200004a2 <LoopFillZerobss>
+
+2000049e <FillZerobss>:
+
+FillZerobss:
+  str  r3, [r2]
+2000049e:	6013      	str	r3, [r2, #0]
+  adds r2, r2, #4
+200004a0:	3204      	adds	r2, #4
+
+200004a2 <LoopFillZerobss>:
+
+LoopFillZerobss:
+  cmp r2, r4
+200004a2:	42a2      	cmp	r2, r4
+  bcc FillZerobss
+200004a4:	d3fb      	bcc.n	2000049e <FillZerobss>
+
+
+/* Call static constructors */
+  bl __libc_init_array
+200004a6:	f000 f811 	bl	200004cc <__libc_init_array>
+/* Call the application's entry point.*/
+
+  bl main
+200004aa:	f7ff fe8d 	bl	200001c8 <main>
+
+200004ae <LoopForever>:
+
+LoopForever:
+  b LoopForever
+200004ae:	e7fe      	b.n	200004ae <LoopForever>
+  ldr   r0, =_estack
+200004b0:	20020000 	.word	0x20020000
+  ldr r0, =_sdata
+200004b4:	20000584 	.word	0x20000584
+  ldr r1, =_edata
+200004b8:	20000584 	.word	0x20000584
+  ldr r2, =_sidata
+200004bc:	20000584 	.word	0x20000584
+  ldr r2, =_sbss
+200004c0:	20000584 	.word	0x20000584
+  ldr r4, =_ebss
+200004c4:	200005a4 	.word	0x200005a4
+
+200004c8 <ADC_IRQHandler>:
+ * @retval : None
+*/
+  .section .text.Default_Handler,"ax",%progbits
+Default_Handler:
+Infinite_Loop:
+  b Infinite_Loop
+200004c8:	e7fe      	b.n	200004c8 <ADC_IRQHandler>
+	...
+
+200004cc <__libc_init_array>:
+200004cc:	b570      	push	{r4, r5, r6, lr}
+200004ce:	4b0d      	ldr	r3, [pc, #52]	@ (20000504 <__libc_init_array+0x38>)
+200004d0:	4d0d      	ldr	r5, [pc, #52]	@ (20000508 <__libc_init_array+0x3c>)
+200004d2:	1b5b      	subs	r3, r3, r5
+200004d4:	109c      	asrs	r4, r3, #2
+200004d6:	2600      	movs	r6, #0
+200004d8:	42a6      	cmp	r6, r4
+200004da:	d109      	bne.n	200004f0 <__libc_init_array+0x24>
+200004dc:	f000 f81a 	bl	20000514 <_init>
+200004e0:	4d0a      	ldr	r5, [pc, #40]	@ (2000050c <__libc_init_array+0x40>)
+200004e2:	4b0b      	ldr	r3, [pc, #44]	@ (20000510 <__libc_init_array+0x44>)
+200004e4:	1b5b      	subs	r3, r3, r5
+200004e6:	109c      	asrs	r4, r3, #2
+200004e8:	2600      	movs	r6, #0
+200004ea:	42a6      	cmp	r6, r4
+200004ec:	d105      	bne.n	200004fa <__libc_init_array+0x2e>
+200004ee:	bd70      	pop	{r4, r5, r6, pc}
+200004f0:	f855 3b04 	ldr.w	r3, [r5], #4
+200004f4:	4798      	blx	r3
+200004f6:	3601      	adds	r6, #1
+200004f8:	e7ee      	b.n	200004d8 <__libc_init_array+0xc>
+200004fa:	f855 3b04 	ldr.w	r3, [r5], #4
+200004fe:	4798      	blx	r3
+20000500:	3601      	adds	r6, #1
+20000502:	e7f2      	b.n	200004ea <__libc_init_array+0x1e>
+20000504:	2000057c 	.word	0x2000057c
+20000508:	2000057c 	.word	0x2000057c
+2000050c:	2000057c 	.word	0x2000057c
+20000510:	20000580 	.word	0x20000580
+
+20000514 <_init>:
+20000514:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+20000516:	bf00      	nop
+20000518:	bcf8      	pop	{r3, r4, r5, r6, r7}
+2000051a:	bc08      	pop	{r3}
+2000051c:	469e      	mov	lr, r3
+2000051e:	4770      	bx	lr
+
+20000520 <_fini>:
+20000520:	b5f8      	push	{r3, r4, r5, r6, r7, lr}
+20000522:	bf00      	nop
+20000524:	bcf8      	pop	{r3, r4, r5, r6, r7}
+20000526:	bc08      	pop	{r3}
+20000528:	469e      	mov	lr, r3
+2000052a:	4770      	bx	lr

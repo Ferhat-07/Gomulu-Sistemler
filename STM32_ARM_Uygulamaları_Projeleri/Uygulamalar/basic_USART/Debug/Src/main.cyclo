@@ -1,0 +1,4 @@
+../Src/main.c:31:5:main	4
+../Src/main.c:51:6:USART_init	1
+../Src/main.c:65:6:USART_transmit	3
+../Src/main.c:71:6:USART_receive	2
