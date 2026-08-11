@@ -1,0 +1,32 @@
+** Drc report for stm32g071 BluePill.kicad_pcb **
+** Created on 2026-07-25T22:29:35 **
+** Report includes: Errors, Warnings **
+
+** Found 3 DRC violations **
+[lib_footprint_mismatch]: 'PinSocket_1x02_P2.54mm_Vertical' ayak izi, 'Connector_PinSocket_2.54mm' kütüphanesindeki kopyasıyla eşleşmiyor
+    Local override; warning
+    @(127.7500 mm, 79.5000 mm): Footprint J1
+[lib_footprint_mismatch]: 'PinSocket_1x05_P2.54mm_Vertical' ayak izi, 'Connector_PinSocket_2.54mm' kütüphanesindeki kopyasıyla eşleşmiyor
+    Local override; warning
+    @(135.2750 mm, 117.6500 mm): Footprint J4
+[lib_footprint_mismatch]: 'USB_C_Receptacle_HRO_TYPE-C-31-M-17' ayak izi, 'Connector_USB' kütüphanesindeki kopyasıyla eşleşmiyor
+    Local override; warning
+    @(135.0886 mm, 65.3030 mm): Footprint J5
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Board has malformed outline
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Silkscreen clearance
+    - Silkscreen clipped by solder mask
+    - PTH inside courtyard
+    - NPTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
